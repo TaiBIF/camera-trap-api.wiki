@@ -1,0 +1,401 @@
+前後端 API 介接
+===
+
+## API ROOT
+`/api`
+
+## 檔案上傳相關
+
+### 產生 upload session id，安排上傳路徑
+於前端產生 upload session id (uuid v4) 值，以下簡稱 sessid，並依檔案類型上傳至：
+ZIP：`upload/$sessid/zip/`
+CSV：`upload/$sessid/csv/`
+JPG：`upload/$sessid/image/`
+MP4：`upload/$sessid/video/`
+
+s3 bucket: camera-trap
+
+### 更新上傳事件狀態資訊
+- endpoint
+`/upload-sessions/bulk-replace`
+- post data
+```
+[{
+  "upload_session_id": $sessid,
+  "full_location_md5": $full_location_md5,
+  "project": $project,
+  "by": $user_id,
+  "status": "created|uploading|success|error"
+}]
+```
+- response
+`default db response`
+
+### 檢視與特定上傳事件相關的資料
+**query**：查詢條件
+**projection**：回傳欄位 (default 是回傳完整文件)
+- endpoint
+`/multimedia-annotations/query`
+- post data
+```
+[{
+  "query": {
+    "related_upload_sessions": $sessid
+  },
+  "projection": {}
+}]
+```
+- response
+`{"ret": [ $multimedia_annotations ]}`
+
+### 上傳時加上 tags
+於前端上傳檔案至 AWS S3 時，加入 project, site, sub_site, location, user_id 等 tags；如果 sub_site 是空值，請填入字串的 "NULL"
+```
+var upload = new AWS.S3.ManagedUpload({
+  params: {Bucket: 'bucket', Key: 'key', Body: stream},
+  tags: [
+    {Key: "project", Value: $project},
+    {Key: "site", Value: $site},
+    {Key: "sub_site", Value: $sub_site},
+    {Key: "location", Value: $location},
+    {Key: "user_id", Value: $user_id}
+  ]
+});
+```
+
+## 登入相關
+### 讓後端取得權限
+前端登入 AWS 後隨即應將 idToken 送給後端，讓後端也有相應權限
+- endpoint
+`/ctp-users/sign-in`
+- post data
+`{"idToken": $idToken}`
+- response
+`{"ret": $user_id}`
+
+### TODO：定期用 refreshToken 更新登入狀況
+
+## 計畫相關
+### 列出與已登入使用者相關的計畫
+- endpoint
+`/project-metadata/related-to-me`
+- post data
+`Optional, null or`
+`{"sort_key": "project"}`
+- response
+`{"ret": [$project_metadata, ...]}`
+
+### 把使用者加入計畫
+- endpoint
+`/project-metadata/add-user-to-project`
+- post data
+```
+{
+  "user_id": $user_id,
+  "project": $project,
+  "role": $role
+}
+```
+- response
+`default db response`
+
+### 新增計畫前
+由於權限控制機制會依使用者在特定計畫的角色決定使用者可進行的操作，使用者在新增計畫前必須要被設定為新計畫的 Project Manager。前提是計畫名稱不存在，也沒有其他使用者擁有與此計畫相關的任何角色。
+- endpoint
+`/project-metadata/init`
+- post data
+`{"project": $project}`
+- response
+`default db response`
+
+### 新增或修改計畫資料
+**bulk-insert** 或 **bulk-replace**： bulk-* 系列的操作，post data 的 json root 都是 array，必要時可批次操作；
+- endpoint
+`/project-metadata/bulk-insert`
+`/project-metadata/bulk-replace`
+- post data
+```
+[
+  {
+    "project": "測試計畫1",
+    "short": "測1",
+    "contracting_organization": "林務局",
+    "code": "FB-test-cameratrap-01",
+    "pi": "測試pi",
+    "from_date": "2018-10-15",
+    "to_date": "2018-12-10",
+    "admin_area": [
+    "苗栗縣",
+    "新竹縣"
+    ],
+    "abstract": "這是一個測試資料用的計畫，填好填滿",
+    "remarks": "不曾發生過",
+    "cover_image": "http://example.org/kinda_animal_cover.jpg",
+    "license": {
+      "metadata": "CC BY 4.0",
+      "data": "CC BY 4.0",
+      "multimedia": "CC BY-NC 4.0"
+    },
+    "data_field_enabled": [
+      "additional-field-key-01",
+      "additional-field-key-02"
+    ],
+    "locations": [
+      {
+        "full_location_md5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+        "project": "測試計畫1",
+        "site": "苗栗",
+        "sub_site": "南庄鄉田美村",
+        "location": "HC20A",
+        "original_x": "122",
+        "original_y": "23.5",
+        "original_geodatum": "wgs84",
+        "elevation": 56,
+        "wgs84dec_x": 122,
+        "wgs84dec_y": 23.5,
+        "twd97tm2_x": 223456,
+        "twd97tm2_y": 2345678,
+        "daily_test_time": [
+          {
+            "since": 1539593959,
+            "time": "12:00:00"
+          }
+        ],
+        "vegetation": "榕楠林帶",
+        "land_cover": "森林"
+      }
+    ],
+    "daily_test_time": [
+      {
+        "since": 1539593959,
+        "time": "12:00:00"
+      }
+    ]
+  }
+]
+```
+- response
+`default db response`
+
+如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
+**_id**： 必要篩選條件，篩選出欲更新的目標文件；
+**project**：權限管控並保護資料一致性，不會真的用在資料更新上
+**\$set**： 設定文件屬性值。
+
+- endpoint
+`/project-metadata/bulk-update`
+- post data
+```
+[{
+  "_id": "測試計畫1",
+  "project": "測試計畫1",
+  "$set": {
+    "data_field_enabled": [
+      "additional-field-key-01",
+      "additional-field-key-02",
+      "additional-field-key-03"
+    ],
+    "locations": [
+      {
+        "full_location_md5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+        "project": "測試計畫1",
+        "site": "苗栗",
+        "sub_site": "南庄鄉田美村",
+        "location": "HC20A",
+        "original_x": "122",
+        "original_y": "23.5",
+        "original_geodatum": "wgs84",
+        "elevation": 56,
+        "wgs84dec_x": 122,
+        "wgs84dec_y": 23.5,
+        "twd97tm2_x": 223456,
+        "twd97tm2_y": 2345678,
+        "daily_test_time": [
+          {
+            "since": 1539593959,
+            "time": "12:00:00"
+          }
+        ],
+        "vegetation": "榕楠林帶",
+        "land_cover": "森林"
+      },
+      {
+        "full_location_md5": "another location ...",
+        ...
+      }
+  }
+}]
+```
+- response
+`default db response`
+
+### 計畫成員(數)
+- endpoint
+`/ctp-users/query`
+- post data
+```
+{
+  "query": {
+    "project_roles.project": $project
+  }
+}
+```
+- response
+`{"ret": [ $ctp-users ]}`
+
+## 多媒體資料編輯相關
+
+### 上鎖/解鎖資料
+**full_location_md5**：location id
+**project**：計畫名稱，除了當雙保險，還用來限制本操作的權限
+
+
+- endpoint
+`/location-data-lock/bulk-replace`
+- post data
+```
+[{
+  "full_location_md5": "qwertyuiop",
+  "project": "測試計畫1",
+  "locked": false,
+  "locked_by": "OrcID_0000-0003-1335-0184",
+  "locked_on": 0
+}]
+```
+- response
+`default db response`
+
+### 多媒體資料編輯
+bulk-update 方法需要特定的 spec for access control
+**_id**： update 的對象
+**project**：權限管控並保護資料一致性，不會真的用在資料更新上
+**full_location_md5**：同 project
+**\$set**：裡面若有設定 project 與 full_location_md5，後端會為了維護一致性將之清除
+- endpoint
+`/multimedia-annotaions/bulk-update`
+- post data
+```
+[{
+  "_id": $url_md5,
+  "project": $project,
+  "full_location_md5": $full_location_md5,
+  "$set": {
+    "tokens": [
+      {
+        "data": [
+          {
+            "label": "物種中文名",
+            "key": "vernacular-name-zhtw",
+            "value": "鼬獾",
+            "unit": "",
+            "data_error_flag": false|true,
+            "last_validated_timestamp": now(),
+            "context": "camera-trap"
+          }
+        ]
+      }
+    ]
+  }
+}]
+```
+
+### 多媒體資料查詢
+- endpoint
+`/multimedia-annotations/query`
+- post data
+```
+{
+  "query": { 
+    "$or": [
+      {     
+        "$and": [
+          {         
+            "tokens.data.key": "vernacular-name-zhtw"
+          },        
+          {         
+            "$or": [    
+              {             
+                "tokens.data.value": "鼬獾"
+              },            
+              {             
+                "tokens.data.value": "鼬貛"
+              }             
+            ]           
+          }
+        ]       
+      },
+      {     
+        "$and": [
+          {         
+            "tokens.data.key": "life-stage"
+          },        
+          {
+            "tokens.data.value": "young"
+          }         
+        ]       
+      }
+    ]   
+  },
+  "projection": {
+    "url": "$url",
+    "project": "$project",
+    "location": "$location"
+  }
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "type": "StillImage",
+      "url": "string",
+      "url_md5": "string",
+      "multimedia_error_flag": false,
+      "related_upload_sessions": [],
+      "tokens": [
+        {
+          "token_id": "string",
+          "token_error_flag": false,
+          "species_shortcut": "string",
+          "description_level": "individual",
+          "bbox": {
+            "full_scope": true,
+            "original_point": "topleft"
+          },
+          "meta": {
+            "virtual_individual_id": "string",
+            "virtual_part_id": "string"
+          },
+          "data": [
+            {
+              "key": "",
+              "label": "",
+              "value": "",
+              "unit": "",
+              "data_error_flag": false,
+              "last_validated_timestamp": 0,
+              "context": "camera-trap"
+            }
+          ]
+        }
+      ],
+      "project": "string",
+      "site": "string",
+      "sub_site": "",
+      "location": "string",
+      "full_location_md5": "string",
+      "timezone": "string",
+      "date_time_original": "string",
+      "date_time_original_timestamp": 0,
+      "year_original": "string",
+      "month_original": "string",
+      "day_original": "string",
+      "hour_original": "string",
+      "create_date": "string",
+      "wgs84dec_x": 0,
+      "wgs84dec_y": 0
+    }
+  ]
+}
+```
