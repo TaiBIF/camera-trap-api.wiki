@@ -19,7 +19,7 @@
 `/project/related-to-me`
 - post data
 `Optional, null or`
-`{"sort_key": "project"}`
+`{"sort_key": "projectTitle"}`
 - response
 `{"ret": [$project_metadata, ...]}`
 
@@ -30,7 +30,7 @@
 ```
 {
   "user_id": $user_id,
-  "project": $project,
+  "projectTitle": $projectTitle,
   "role": $role
 }
 ```
@@ -80,11 +80,11 @@
     ],
     "cameraLocations": [
       {
-        "fullCameraLocationMd5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+        "fullCameraLocationMd5": "md5 string of `$projectTitle/$site/$subSite/$cameraLocation`, use `NULL` for null value",
         "projectTitle": "測試計畫1",
         "site": "苗栗",
-        "sub_site": "南庄鄉田美村",
-        "location": "HC20A",
+        "subSite": "南庄鄉田美村",
+        "cameraLocation": "HC20A",
         "original_x": "122",
         "original_y": "23.5",
         "original_geodatum": "wgs84",
@@ -93,7 +93,7 @@
         "wgs84dec_y": 23.5,
         "twd97tm2_x": 223456,
         "twd97tm2_y": 2345678,
-        "daily_test_time": [
+        "dailyTestTime": [
           {
             "since": 1539593959,
             "time": "12:00:00"
@@ -117,7 +117,7 @@
 
 如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
 **_id**： 必要篩選條件，篩選出欲更新的目標文件；
-**project**：權限管控並保護資料一致性，不會真的用在資料更新上
+**projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
 **\$set**： 設定文件屬性值。
 
 - endpoint
@@ -135,11 +135,11 @@
     ],
     "cameraLocations": [
       {
-        "fullCameraLocationMd5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
-        "project": "測試計畫1",
+        "fullCameraLocationMd5": "md5 string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+        "projectTitle": "測試計畫1",
         "site": "苗栗",
-        "sub_site": "南庄鄉田美村",
-        "location": "HC20A",
+        "subSite": "南庄鄉田美村",
+        "cameraLocation": "HC20A",
         "original_x": "122",
         "original_y": "23.5",
         "original_geodatum": "wgs84",
@@ -148,7 +148,7 @@
         "wgs84dec_y": 23.5,
         "twd97tm2_x": 223456,
         "twd97tm2_y": 2345678,
-        "daily_test_time": [
+        "dailyTestTime": [
           {
             "since": 1539593959,
             "time": "12:00:00"
@@ -186,7 +186,7 @@ s3 bucket: camera-trap
 [{
   "upload_session_id": $sessid,
   "fullCameraLocationMd5": $fullCameraLocationMd5,
-  "project": $project,
+  "projectTitle": $projectTitle,
   "by": $user_id,
   "status": "created|uploading|success|error"
 }]
@@ -212,15 +212,15 @@ s3 bucket: camera-trap
 `{"ret": [ $multimedia_annotations ]}`
 
 ### 上傳時加上 tags
-於前端上傳檔案至 AWS S3 時，加入 project, site, sub_site, location, user_id 等 tags；如果 sub_site 是空值，請填入字串的 "NULL"
+於前端上傳檔案至 AWS S3 時，加入 projectTitle, site, subSite, cameraLocation, user_id 等 tags；如果 subSite 是空值，請填入字串的 "NULL"
 ```
 var upload = new AWS.S3.ManagedUpload({
   params: {Bucket: 'bucket', Key: 'key', Body: stream},
   tags: [
-    {Key: "project", Value: $project},
+    {Key: "projectTitle", Value: $project},
     {Key: "site", Value: $site},
-    {Key: "sub_site", Value: $sub_site},
-    {Key: "location", Value: $location},
+    {Key: "subSite", Value: $subSite},
+    {Key: "cameraLocation", Value: $cameraLocation},
     {Key: "user_id", Value: $user_id}
   ]
 });
@@ -235,12 +235,12 @@ var upload = new AWS.S3.ManagedUpload({
 ```
 {
   "query": {
-    "project_roles.project": $project
+    "project_roles.projectTitle": $projectTitle
   }
 }
 ```
 - response
-`{"ret": [ $ctp-users ]}`
+`{"ret": [ $ctp-user ]}`
 
 ## [多媒體資料編輯](#media)
 
@@ -250,7 +250,7 @@ var upload = new AWS.S3.ManagedUpload({
 
 
 - endpoint
-`/location-data-lock/bulk-replace`
+`/camera-location/data-lock/bulk-replace`
 - post data
 ```
 [{
@@ -267,11 +267,11 @@ var upload = new AWS.S3.ManagedUpload({
 ### 多媒體資料批次更新
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
-**project**：權限管控並保護資料一致性，不會真的用在資料更新上
+**projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
 **fullCameraLocationMd5**：同 project
 **\$set**：裡面若有設定 project 與 fullCameraLocationMd5，後端會為了維護一致性將之清除
 - endpoint
-`/media/annotaions/bulk-update`
+`/media/annotaion/bulk-update`
 - post data
 ```
 [{
@@ -337,8 +337,8 @@ bulk-update 方法需要特定的 spec for access control
   },
   "projection": {
     "url": "$url",
-    "project": "$project",
-    "location": "$location"
+    "projectTitle": "$projectTitle",
+    "cameraLocation": "$cameraLocation"
   }
 }
 ```
@@ -381,8 +381,8 @@ bulk-update 方法需要特定的 spec for access control
       ],
       "projectTitle": "string",
       "site": "string",
-      "sub_site": "",
-      "location": "string",
+      "subSite": "",
+      "cameraLocation": "string",
       "fullCameraLocationMd5": "string",
       "timezone": "string",
       "date_time_original": "string",
