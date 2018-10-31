@@ -264,7 +264,7 @@ var upload = new AWS.S3.ManagedUpload({
 - response
 `default db response`
 
-### 多媒體資料編輯
+### 多媒體資料批次更新
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
 **project**：權限管控並保護資料一致性，不會真的用在資料更新上
