@@ -5,7 +5,7 @@
 ### 讓後端取得權限
 前端登入 AWS 後隨即應將 idToken 送給後端，讓後端也有相應權限
 - endpoint
-`/ctp-users/sign-in`
+`/ctp-user/sign-in`
 - post data
 `{"idToken": $idToken}`
 - response
@@ -180,7 +180,7 @@ s3 bucket: camera-trap
 
 ### 更新上傳事件狀態資訊
 - endpoint
-`/upload-sessions/bulk-replace`
+`/upload-session/bulk-replace`
 - post data
 ```
 [{
@@ -198,7 +198,7 @@ s3 bucket: camera-trap
 **query**：查詢條件
 **projection**：回傳欄位 (default 是回傳完整文件)
 - endpoint
-`/media/annotations/query`
+`/media/annotation/query`
 - post data
 ```
 [{
@@ -230,7 +230,7 @@ var upload = new AWS.S3.ManagedUpload({
 
 ### [計畫成員數量](#project-member-count)
 - endpoint
-`/ctp-users/query`
+`/ctp-user/query`
 - post data
 ```
 {
