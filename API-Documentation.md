@@ -1,7 +1,173 @@
 ## API ROOT
 `/api`
 
-## 檔案上傳相關
+## 登入
+### 讓後端取得權限
+前端登入 AWS 後隨即應將 idToken 送給後端，讓後端也有相應權限
+- endpoint
+`/ctp-users/sign-in`
+- post data
+`{"idToken": $idToken}`
+- response
+`{"ret": $user_id}`
+
+**@TODO：定期用 refreshToken 更新登入狀態**
+
+## 計畫
+### 列出與已登入使用者相關的計畫
+- endpoint
+`/project/related-to-me`
+- post data
+`Optional, null or`
+`{"sort_key": "project"}`
+- response
+`{"ret": [$project_metadata, ...]}`
+
+### 把使用者加入計畫
+- endpoint
+`/project/add-user-to-project`
+- post data
+```
+{
+  "user_id": $user_id,
+  "project": $project,
+  "role": $role
+}
+```
+- response
+`default db response`
+
+### 新增計畫前
+由於權限控制機制會依使用者在特定計畫的角色決定使用者可進行的操作，使用者在新增計畫前必須要被設定為新計畫的 Project Manager。前提是計畫名稱不存在，也沒有其他使用者擁有與此計畫相關的任何角色。
+- endpoint
+`/project/init`
+- post data
+`{"projectTitle": $project}`
+- response
+`default db response`
+
+### 新增或修改計畫資料
+**bulk-insert** 或 **bulk-replace**： bulk-* 系列的操作，post data 的 json root 都是 array，必要時可批次操作；
+- endpoint
+`/project/bulk-insert`
+`/project/bulk-replace`
+- post data
+```
+[
+  {
+    "projectTitle": "測試計畫1",
+    "shortTitle": "測1",
+    "funder": "林務局",
+    "projectId": "FB-test-cameratrap-01",
+    "principalInvestimator": "測試principalInvestimator",
+    "projectStartDate": "2018-10-15",
+    "projectEndDate": "2018-12-10",
+    "adminArea": [
+      "苗栗縣",
+      "新竹縣"
+    ],
+    "abstract": "這是一個測試資料用的計畫，填好填滿",
+    "remarks": "不曾發生過",
+    "coverImage": "http://example.org/kinda_animal_cover.jpg",
+    "license": {
+      "metadata": "CC BY 4.0",
+      "data": "CC BY 4.0",
+      "multimedia": "CC BY-NC 4.0"
+    },
+    "dataFieldEnabled": [
+      "additional-field-key-01",
+      "additional-field-key-02"
+    ],
+    "cameraLocations": [
+      {
+        "fullCameraLocationMd5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+        "projectTitle": "測試計畫1",
+        "site": "苗栗",
+        "sub_site": "南庄鄉田美村",
+        "location": "HC20A",
+        "original_x": "122",
+        "original_y": "23.5",
+        "original_geodatum": "wgs84",
+        "elevation": 56,
+        "wgs84dec_x": 122,
+        "wgs84dec_y": 23.5,
+        "twd97tm2_x": 223456,
+        "twd97tm2_y": 2345678,
+        "daily_test_time": [
+          {
+            "since": 1539593959,
+            "time": "12:00:00"
+          }
+        ],
+        "vegetation": "榕楠林帶",
+        "land_cover": "森林"
+      }
+    ],
+    "dailyTestTime": [
+      {
+        "since": 1539593959,
+        "time": "12:00:00"
+      }
+    ]
+  }
+]
+```
+- response
+`default db response`
+
+如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
+**_id**： 必要篩選條件，篩選出欲更新的目標文件；
+**project**：權限管控並保護資料一致性，不會真的用在資料更新上
+**\$set**： 設定文件屬性值。
+
+- endpoint
+`/project/bulk-update`
+- post data
+```
+[{
+  "_id": "測試計畫1",
+  "projectTitle": "測試計畫1",
+  "$set": {
+    "dataFieldEnabled": [
+      "additional-field-key-01",
+      "additional-field-key-02",
+      "additional-field-key-03"
+    ],
+    "cameraLocations": [
+      {
+        "fullCameraLocationMd5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+        "project": "測試計畫1",
+        "site": "苗栗",
+        "sub_site": "南庄鄉田美村",
+        "location": "HC20A",
+        "original_x": "122",
+        "original_y": "23.5",
+        "original_geodatum": "wgs84",
+        "elevation": 56,
+        "wgs84dec_x": 122,
+        "wgs84dec_y": 23.5,
+        "twd97tm2_x": 223456,
+        "twd97tm2_y": 2345678,
+        "daily_test_time": [
+          {
+            "since": 1539593959,
+            "time": "12:00:00"
+          }
+        ],
+        "vegetation": "榕楠林帶",
+        "land_cover": "森林"
+      },
+      {
+        "fullCameraLocationMd5": "another location ...",
+        ...
+      }
+  }
+}]
+```
+- response
+`default db response`
+
+## 檔案上傳
 
 ### 產生 upload session id，安排上傳路徑
 於前端產生 upload session id (uuid v4) 值，以下簡稱 sessid，並依檔案類型上傳至：
@@ -19,7 +185,7 @@ s3 bucket: camera-trap
 ```
 [{
   "upload_session_id": $sessid,
-  "full_location_md5": $full_location_md5,
+  "fullCameraLocationMd5": $fullCameraLocationMd5,
   "project": $project,
   "by": $user_id,
   "status": "created|uploading|success|error"
@@ -60,173 +226,9 @@ var upload = new AWS.S3.ManagedUpload({
 });
 ```
 
-## 登入相關
-### 讓後端取得權限
-前端登入 AWS 後隨即應將 idToken 送給後端，讓後端也有相應權限
-- endpoint
-`/ctp-users/sign-in`
-- post data
-`{"idToken": $idToken}`
-- response
-`{"ret": $user_id}`
 
-### TODO：定期用 refreshToken 更新登入狀況
 
-## 計畫相關
-### 列出與已登入使用者相關的計畫
-- endpoint
-`/project-metadata/related-to-me`
-- post data
-`Optional, null or`
-`{"sort_key": "project"}`
-- response
-`{"ret": [$project_metadata, ...]}`
-
-### 把使用者加入計畫
-- endpoint
-`/project-metadata/add-user-to-project`
-- post data
-```
-{
-  "user_id": $user_id,
-  "project": $project,
-  "role": $role
-}
-```
-- response
-`default db response`
-
-### 新增計畫前
-由於權限控制機制會依使用者在特定計畫的角色決定使用者可進行的操作，使用者在新增計畫前必須要被設定為新計畫的 Project Manager。前提是計畫名稱不存在，也沒有其他使用者擁有與此計畫相關的任何角色。
-- endpoint
-`/project-metadata/init`
-- post data
-`{"project": $project}`
-- response
-`default db response`
-
-### 新增或修改計畫資料
-**bulk-insert** 或 **bulk-replace**： bulk-* 系列的操作，post data 的 json root 都是 array，必要時可批次操作；
-- endpoint
-`/project-metadata/bulk-insert`
-`/project-metadata/bulk-replace`
-- post data
-```
-[
-  {
-    "project": "測試計畫1",
-    "short": "測1",
-    "contracting_organization": "林務局",
-    "code": "FB-test-cameratrap-01",
-    "pi": "測試pi",
-    "from_date": "2018-10-15",
-    "to_date": "2018-12-10",
-    "admin_area": [
-    "苗栗縣",
-    "新竹縣"
-    ],
-    "abstract": "這是一個測試資料用的計畫，填好填滿",
-    "remarks": "不曾發生過",
-    "cover_image": "http://example.org/kinda_animal_cover.jpg",
-    "license": {
-      "metadata": "CC BY 4.0",
-      "data": "CC BY 4.0",
-      "multimedia": "CC BY-NC 4.0"
-    },
-    "data_field_enabled": [
-      "additional-field-key-01",
-      "additional-field-key-02"
-    ],
-    "locations": [
-      {
-        "full_location_md5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
-        "project": "測試計畫1",
-        "site": "苗栗",
-        "sub_site": "南庄鄉田美村",
-        "location": "HC20A",
-        "original_x": "122",
-        "original_y": "23.5",
-        "original_geodatum": "wgs84",
-        "elevation": 56,
-        "wgs84dec_x": 122,
-        "wgs84dec_y": 23.5,
-        "twd97tm2_x": 223456,
-        "twd97tm2_y": 2345678,
-        "daily_test_time": [
-          {
-            "since": 1539593959,
-            "time": "12:00:00"
-          }
-        ],
-        "vegetation": "榕楠林帶",
-        "land_cover": "森林"
-      }
-    ],
-    "daily_test_time": [
-      {
-        "since": 1539593959,
-        "time": "12:00:00"
-      }
-    ]
-  }
-]
-```
-- response
-`default db response`
-
-如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
-**_id**： 必要篩選條件，篩選出欲更新的目標文件；
-**project**：權限管控並保護資料一致性，不會真的用在資料更新上
-**\$set**： 設定文件屬性值。
-
-- endpoint
-`/project-metadata/bulk-update`
-- post data
-```
-[{
-  "_id": "測試計畫1",
-  "project": "測試計畫1",
-  "$set": {
-    "data_field_enabled": [
-      "additional-field-key-01",
-      "additional-field-key-02",
-      "additional-field-key-03"
-    ],
-    "locations": [
-      {
-        "full_location_md5": "md5_string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
-        "project": "測試計畫1",
-        "site": "苗栗",
-        "sub_site": "南庄鄉田美村",
-        "location": "HC20A",
-        "original_x": "122",
-        "original_y": "23.5",
-        "original_geodatum": "wgs84",
-        "elevation": 56,
-        "wgs84dec_x": 122,
-        "wgs84dec_y": 23.5,
-        "twd97tm2_x": 223456,
-        "twd97tm2_y": 2345678,
-        "daily_test_time": [
-          {
-            "since": 1539593959,
-            "time": "12:00:00"
-          }
-        ],
-        "vegetation": "榕楠林帶",
-        "land_cover": "森林"
-      },
-      {
-        "full_location_md5": "another location ...",
-        ...
-      }
-  }
-}]
-```
-- response
-`default db response`
-
-### 計畫成員(數)
+### 計畫成員數量
 - endpoint
 `/ctp-users/query`
 - post data
@@ -240,11 +242,11 @@ var upload = new AWS.S3.ManagedUpload({
 - response
 `{"ret": [ $ctp-users ]}`
 
-## 多媒體資料編輯相關
+## 多媒體資料編輯
 
 ### 上鎖/解鎖資料
-**full_location_md5**：location id
-**project**：計畫名稱，除了當雙保險，還用來限制本操作的權限
+**fullCameraLocationMd5**：location id
+**projectTitle**：計畫名稱，除了當雙保險，還用來限制本操作的權限
 
 
 - endpoint
@@ -252,8 +254,8 @@ var upload = new AWS.S3.ManagedUpload({
 - post data
 ```
 [{
-  "full_location_md5": "qwertyuiop",
-  "project": "測試計畫1",
+  "fullCameraLocationMd5": "qwertyuiop",
+  "projectTitle": "測試計畫1",
   "locked": false,
   "locked_by": "OrcID_0000-0003-1335-0184",
   "locked_on": 0
@@ -266,16 +268,16 @@ var upload = new AWS.S3.ManagedUpload({
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
 **project**：權限管控並保護資料一致性，不會真的用在資料更新上
-**full_location_md5**：同 project
-**\$set**：裡面若有設定 project 與 full_location_md5，後端會為了維護一致性將之清除
+**fullCameraLocationMd5**：同 project
+**\$set**：裡面若有設定 project 與 fullCameraLocationMd5，後端會為了維護一致性將之清除
 - endpoint
 `/multimedia-annotaions/bulk-update`
 - post data
 ```
 [{
   "_id": $url_md5,
-  "project": $project,
-  "full_location_md5": $full_location_md5,
+  "projectTitle": $projectTitle,
+  "fullCameraLocationMd5": $fullCameraLocationMd5,
   "$set": {
     "tokens": [
       {
@@ -298,7 +300,7 @@ bulk-update 方法需要特定的 spec for access control
 
 ### 多媒體資料查詢
 - endpoint
-`/multimedia-annotations/query`
+`/media/annotation/query`
 - post data
 ```
 {
@@ -354,7 +356,7 @@ bulk-update 方法需要特定的 spec for access control
         {
           "token_id": "string",
           "token_error_flag": false,
-          "species_shortcut": "string",
+          "species_shortTitlecut": "string",
           "description_level": "individual",
           "bbox": {
             "full_scope": true,
@@ -377,11 +379,11 @@ bulk-update 方法需要特定的 spec for access control
           ]
         }
       ],
-      "project": "string",
+      "projectTitle": "string",
       "site": "string",
       "sub_site": "",
       "location": "string",
-      "full_location_md5": "string",
+      "fullCameraLocationMd5": "string",
       "timezone": "string",
       "date_time_original": "string",
       "date_time_original_timestamp": 0,
