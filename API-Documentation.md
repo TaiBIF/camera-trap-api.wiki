@@ -198,7 +198,7 @@ s3 bucket: camera-trap
 **query**：查詢條件
 **projection**：回傳欄位 (default 是回傳完整文件)
 - endpoint
-`/multimedia-annotations/query`
+`/media/annotations/query`
 - post data
 ```
 [{
@@ -271,7 +271,7 @@ bulk-update 方法需要特定的 spec for access control
 **fullCameraLocationMd5**：同 project
 **\$set**：裡面若有設定 project 與 fullCameraLocationMd5，後端會為了維護一致性將之清除
 - endpoint
-`/multimedia-annotaions/bulk-update`
+`/media/annotaions/bulk-update`
 - post data
 ```
 [{
