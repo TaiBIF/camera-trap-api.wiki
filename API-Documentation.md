@@ -369,8 +369,8 @@ bulk-update 方法需要特定的 spec for access control
       {
         "data": [
           {
-            "label": "物種中文名",
-            "key": "vernacular-name-zhtw",
+            "label": "物種",
+            "key": "species",
             "value": "鼬獾",
             "unit": "",
             "data_error_flag": false|true,
@@ -378,7 +378,8 @@ bulk-update 方法需要特定的 spec for access control
             "context": "camera-trap"
           }
         ]
-      }
+      },
+      "species_shortcut": "鼬獾"
     ]
   }
 }]
@@ -388,6 +389,7 @@ bulk-update 方法需要特定的 spec for access control
 - endpoint
 `/media/annotation/query`
 - post data
+MongoDB 的 find patterns
 ```
 {
   "query": { 
@@ -395,7 +397,7 @@ bulk-update 方法需要特定的 spec for access control
       {     
         "$and": [
           {         
-            "tokens.data.key": "vernacular-name-zhtw"
+            "tokens.data.key": "species"
           },        
           {         
             "$or": [    
