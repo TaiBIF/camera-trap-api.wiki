@@ -167,6 +167,92 @@
 - response
 `default db response`
 
+### 特定年度特定計畫的相機位置檔案回收狀況
+fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
+- endpoint
+`/project/location-month-retrieved-num`
+- post data
+```
+{
+  "year": 2017,
+  "projectTitle": "狂犬病監測",
+  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "_id": "7621f2d15b1fb16ff04424baa6b08831",
+      "cameraLocation": "20A",
+      "projectTitle": "狂犬病監測",
+      "site": "苗栗縣",
+      "subSite": "南庄鄉田美村",
+      "monthly_num": [
+        {
+          "month": 2,
+          "num": 4
+        },
+        {
+          // 另一個月的統計
+          ...
+        },
+        ...
+      ]
+    },
+    {
+      // 另一個 camera location
+      ...
+    },
+    ...
+  ]
+}
+```
+
+### 特定年度特定計畫的多媒體資料辨識狀況
+fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
+- endpoint
+`/project/location-month-identified-num`
+- post data
+```
+{
+  "year": 2017,
+  "projectTitle": "狂犬病監測",
+  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "_id": "7621f2d15b1fb16ff04424baa6b08831",
+      "cameraLocation": "20A",
+      "projectTitle": "狂犬病監測",
+      "site": "苗栗縣",
+      "subSite": "南庄鄉田美村",
+      "monthly_num": [
+        {
+          "month": 2,
+          "num": 3
+        },
+        {
+          // 另一個月的統計
+          ...
+        },
+        ...
+      ]
+    },
+    {
+      // 另一個 camera location
+      ...
+    },
+    ...
+  ]
+}
+```
+
 ## [檔案上傳](#file-upload)
 
 ### 產生 upload session id，安排上傳路徑
