@@ -376,10 +376,19 @@ bulk-update 方法需要特定的 spec for access control
             "data_error_flag": false|true,
             "last_validated_timestamp": now(),
             "context": "camera-trap"
-          }
-        ]
+          },
+          {
+            // 其他 data
+          },
+          ...
+        ],
+        "species_shortcut": "鼬獾",
+        ... // 其他屬性維持不變
       },
-      "species_shortcut": "鼬獾"
+      {
+        // 其他 tokens
+      },
+      ...
     ]
   }
 }]
