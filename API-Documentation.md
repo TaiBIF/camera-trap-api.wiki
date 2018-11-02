@@ -444,7 +444,7 @@ bulk-update 方法需要特定的 spec for access control
 - endpoint
 `/media/annotation/query`
 - post data
-MongoDB 的 find patterns
+MongoDB 的 find patterns，可利用 limit 與 skip 分頁。
 ```
 {
   "query": { 
@@ -482,7 +482,9 @@ MongoDB 的 find patterns
     "url": "$url",
     "projectTitle": "$projectTitle",
     "cameraLocation": "$cameraLocation"
-  }
+  },
+  "limit": 1000,
+  "skip": 5000
 }
 ```
 - response
