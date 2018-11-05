@@ -14,7 +14,8 @@
 **@TODO：定期用 refreshToken 更新登入狀態**
 
 ## [計畫](#project)
-### 列出與已登入使用者相關的計畫
+### 計畫總覽 WF 2.2 
+列出與已登入使用者相關的計畫
 - endpoint
 `/project/related-to-me`
 - post data
@@ -23,60 +24,49 @@
 - response
 `{"ret": [$project_metadata, ...]}`
 
-### 把使用者加入計畫
-- endpoint
-`/project/add-user-to-project`
-- post data
-```
-{
-  "user_id": $user_id,
-  "projectTitle": $projectTitle,
-  "role": $role
-}
-```
-- response
-`default db response`
 
-### 新增計畫前
+### 新增計畫 WF 2.3
+#### 新增前
 由於權限控制機制會依使用者在特定計畫的角色決定使用者可進行的操作，使用者在新增計畫前必須要被設定為新計畫的 Project Manager。前提是計畫名稱不存在，也沒有其他使用者擁有與此計畫相關的任何角色。
 - endpoint
 `/project/init`
 - post data
-`{"projectTitle": $project}`
+`{"projectTitle": "新計畫的名稱"}`
 - response
 `default db response`
 
-### 新增或修改計畫資料
+### 新增計畫資料 WF 2.3.1 ~ 2.3.14
 **bulk-insert** 或 **bulk-replace**： bulk-* 系列的操作，post data 的 json root 都是 array，必要時可批次操作；
 - endpoint
 `/project/bulk-insert`
-`/project/bulk-replace`
 - post data
 ```
 [
   {
-    "projectTitle": "測試計畫1",
-    "shortTitle": "測1",
-    "funder": "林務局",
-    "projectId": "FB-test-cameratrap-01",
-    "principalInvestimator": "測試principalInvestimator",
-    "projectStartDate": "2018-10-15",
-    "projectEndDate": "2018-12-10",
-    "adminArea": [
+    "projectTitle": "測試計畫1 // 計畫名稱",
+    "shortTitle": "測1 // 計畫簡稱",
+    "funder": "林務局 // 委辦單位",
+    "projectId": "FB-test-cameratrap-01 // 計畫編號",
+    "principalInvestimator": "測試principalInvestimator // 計畫主持人",
+    "projectStartDate": "2018-10-15 // 計畫時間：起",
+    "projectEndDate": "2018-12-10 // 計畫時間：迄",
+    "adminArea": [ // 計畫地區, 見 WF 2.3.7
       "苗栗縣",
       "新竹縣"
     ],
-    "abstract": "這是一個測試資料用的計畫，填好填滿",
-    "remarks": "不曾發生過",
-    "coverImage": "http://example.org/kinda_animal_cover.jpg",
-    "license": {
-      "metadata": "CC BY 4.0",
-      "data": "CC BY 4.0",
-      "multimedia": "CC BY-NC 4.0"
+    "abstract": "// 計畫摘要",
+    "remarks": "// 備註",
+    "coverImage": "http://example.org/kinda_animal_cover.jpg //計畫封面",
+    "license": { 創用 CC 授權 // WF 2.3.11 ~ WF 2.3.13
+      "metadata": "CC BY 4.0", // 詮釋資料授權
+      "data": "CC BY 4.0", // 鑑定資訊授權
+      "multimedia": "CC BY-NC 4.0" // 影像資料授權
     },
-    "dataFieldEnabled": [
-      "additional-field-key-01",
-      "additional-field-key-02"
+    "dataFieldEnabled": [ // 欄位設定 WF 3.2.1
+      "sex", // 性別
+      "lifeStage", // 年齡
+      "antler", // 角況
+      "remarks" // 備註
     ],
     "cameraLocations": [
       {
@@ -108,13 +98,57 @@
         "since": 1539593959,
         "time": "12:00:00"
       }
-    ]
+    ],
+    "timezone": "+8",
+    "dataPublicDate": "// 資料公開日期，計畫起始時間的兩年後"
   }
 ]
 ```
 - response
 `default db response`
 
+#### 計畫地區 WF 2.3.7
+```
+let adminAreaOptions = [
+  "台北市",
+  "新北市",
+  "桃園市",
+  "台中市",
+  "台南市",
+  "高雄市",
+  "基隆市",
+  "新竹市",
+  "嘉義市",
+  "新竹縣",
+  "苗栗縣",
+  "彰化縣",
+  "雲林縣",
+  "嘉義縣",
+  "屏東縣",
+  "宜蘭縣",
+  "花蓮縣",
+  "台東縣",
+  "澎湖縣",
+  "金門縣",
+  "連江縣"
+];
+```
+
+#### 創用CC授權選項 WF 2.3.7
+```
+let adminAreaOptions = [
+  "CC0", // 無著作權 (CC0)
+  "CC BY 4.0", // 姓名標示
+  "CC BY-NC" // 姓名標示-非商業性
+];
+```
+
+### 計畫管理 WF 3
+
+#### 申請新增欄位 WF 3.2.1.c, (WF 3.2.3, WF 3.2.4)
+這塊先跳過
+
+#### update 特定欄位的寫法 WF 3 全體適用
 如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
 **_id**： 必要篩選條件，篩選出欲更新的目標文件；
 **projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
@@ -128,36 +162,54 @@
   "_id": "測試計畫1",
   "projectTitle": "測試計畫1",
   "$set": {
-    "dataFieldEnabled": [
-      "additional-field-key-01",
-      "additional-field-key-02",
-      "additional-field-key-03"
+    "dataFieldEnabled": [ // 欄位設定 WF 3.2.1.b, WF 3.2.1.d, WF 3.2.1.e
+      "sex", // 性別
+      "lifeStage", // 年齡
+      "antler", // 角況
+      "remarks" // 備註
     ],
-    "cameraLocations": [
+    "speciesList": [ // 常見物種順序 WF 3.3.2, default 值如下
+      "空拍",
+      "定時測試",
+      "工作照",
+      "山羌",
+      "水鹿",
+      "獼猴",
+      "鼬獾",
+      "山羊",
+      "野豬",
+      "鼠類",
+      "白鼻心",
+      "人",
+      "藍腹鷴",
+      "食蟹獴",
+      "狗"
+    ],
+    "cameraLocations": [ // 相機位置管理 WF 3.4, WF 3.5
       {
-        "fullCameraLocationMd5": "md5 string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
-        "projectTitle": "測試計畫1",
-        "site": "苗栗",
-        "subSite": "南庄鄉田美村",
-        "cameraLocation": "HC20A",
-        "original_x": "122",
-        "original_y": "23.5",
-        "original_geodatum": "wgs84",
-        "elevation": 56,
-        "wgs84dec_x": 122,
-        "wgs84dec_y": 23.5,
-        "twd97tm2_x": 223456,
-        "twd97tm2_y": 2345678,
-        "dailyTestTime": [
+        "fullCameraLocationMd5": "這是算出來的 camera location id, md5 string of `$project/$site/$sub_site/$location`, use string `NULL` for null value",
+        "projectTitle": "測試計畫1 // 計畫名稱",
+        "site": "苗栗 // 樣區",
+        "subSite": "南庄鄉田美村 // 子樣區",
+        "cameraLocation": "HC20A // 相機位置",
+        "original_x": "122", // 使用者輸入的原始 x 值
+        "original_y": "23.5", // 使用者輸入的原始 y 值
+        "original_geodatum": "WGS84" // 使用者選定的大地基準 WF 3.4.4,
+        "elevation": 56, // 海拔(公尺)
+        "wgs84dec_x": 122, // (轉換後的) WGS84 十進位經度座標
+        "wgs84dec_y": 23.5, // (轉換後的) WGS84 十進位緯度座標
+        "twd97tm2_x": 223456, // (轉換後的) TWD97TM2 X值
+        "twd97tm2_y": 2345678, // (轉換後的) TWD97TM2 Y值
+        "dailyTestTime": [ // 可先略過這個
           {
             "since": 1539593959,
             "time": "12:00:00"
           }
         ],
-        "vegetation": "榕楠林帶",
-        "land_cover": "森林"
+        "vegetation": "榕楠林帶", // 植被
+        "land_cover": "森林" // 土地覆蓋類型
       },
-      {
+      { // 另一個相機地點
         "fullCameraLocationMd5": "another location ...",
         ...
       },
@@ -166,7 +218,16 @@
   }
 }]
 ```
-或已知當下在編輯 cameraLocations 下的特定 array element, 例如設定第 2 個 element
+
+#### 欄位設定 WF 3.2.1 的可用欄位
+- endpoint
+`GET /data-field-available`
+
+#### 編輯特定 array item 的寫法
+或已知當下在編輯 cameraLocations 下的特定 array item, 例如設定第 2 個 item
+
+##### 替換整個 item
+
 ```
 [{
   "_id": "測試計畫1",
@@ -198,7 +259,7 @@
   }
 }]
 ```
-編輯特定 element 的特定欄位值的方式：
+##### 編輯特定 item 的特定欄位值：
 ```
 [{
   "_id": "測試計畫1",
@@ -359,20 +420,54 @@ var upload = new AWS.S3.ManagedUpload({
 ```
 
 
+### [計畫成員](#project-member-count) WF 3.6
 
-### [計畫成員數量](#project-member-count)
+#### 加入計畫成員 WF 3.6.1.1
+OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID 加人
+- endpoint
+`/project/add-user-to-project`
+- post data
+```
+{
+  "user_id": $user_id, // OrcID_XXXX-XXXX-XXXX-XXXX
+  "projectTitle": $projectTitle, // 欲加入的計畫名稱
+  "role": $role // 角色，待建立對應表
+}
+```
+- response
+`default db response`
+
+##### 角色對應表
+
+```
+// 計畫相關角色 (允許在 3.6.1.1 加入)
+ProjectManager 計畫管理員
+Researcher 研究人員
+ResearchAssistant 研究助理
+CaseOfficer 林管處承辦人
+
+// 機能型角色 (不允許在 3.6.1.1 加入)
+SysAdmin 系統管理員
+ProjectInitiator 可建立新計畫的人
+```
+
+#### 列出計畫下的所有成員資訊(總筆數即成員數) WF 3.6.1.2
 - endpoint
 `/ctp-user/query`
 - post data
 ```
 {
   "query": {
-    "project_roles.projectTitle": $projectTitle
+    "project_roles.projectTitle": $projectTitle,
+    "project_roles.roles": {"$in": ["ProjectManager", "Researcher", "ResearchAssistant", "CaseOfficer"]}
   }
 }
 ```
 - response
 `{"ret": [ $ctp-user ]}`
+
+#### 刪除計畫成員 WF 3.6.1.2.d
+暫時略過刪除，API 開發中
 
 ## [多媒體資料編輯](#media)
 
@@ -396,7 +491,7 @@ var upload = new AWS.S3.ManagedUpload({
 - response
 `default db response`
 
-### 多媒體資料批次更新
+### 資料編輯 WF 4
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
 **projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
