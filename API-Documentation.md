@@ -25,6 +25,37 @@
 `{"ret": [$project_metadata, ...]}`
 
 
+### 系統公告 WF 2.2.1
+#### 塞資料（介面上好像不用管）
+- endpoint
+`/announcement/bulk-insert`
+- post data
+```
+{
+  "message": 公告內容,
+  "announcement_type": 公告類型，目前只有 SYSTEM,
+  "level": 公告等級，暫時先分 INFO, WARNING,
+  "target_id": optional, 先不管這個
+}
+```
+- response
+#### 讀資料
+- endpoint
+`/announcement/query`
+- post data
+讀取最近 3 筆 (可自行改 limit)
+```
+{
+  "query":{},
+  "limit": 3,
+  "sort": {"modified": -1}
+}
+```
+- response
+```
+{ ret: [$announcement]}
+```
+
 ### 新增計畫 WF 2.3
 #### 新增前
 由於權限控制機制會依使用者在特定計畫的角色決定使用者可進行的操作，使用者在新增計畫前必須要被設定為新計畫的 Project Manager。前提是計畫名稱不存在，也沒有其他使用者擁有與此計畫相關的任何角色。
@@ -229,6 +260,63 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
 }
 ```
 
+#### 相機異常回報 WF 2.10.1
+- endpoint
+/abnormal-data/bulk-replace
+- post data
+```
+[{
+  "projectTitle": "測試計畫1", // 計畫名稱
+  "site": "新竹", // 樣區
+  "subSite": "南庄30林班", // 子樣區
+  "cameraLocation": "HC20A", // 相機位置
+  "fullCameraLocationMd5": md5("$projectTitle/$site/$subSite/cameraLocation"), // 前端產生, $subSite 若為空值，帶入字串的 'NULL', 
+  "abnormalStartDate": "2017/02/08", // 異常資料時間 起
+  "abnormalEndDate": "2017/03/01", // 異常資料時間 迄
+  "abnormalType": 選自 `相機故障 (空拍過多)`, `相機故障 (沒有影像)`, `相機失竊`, `相機電量耗損過快`, `其他`,
+  "remarks": "備註"
+}]
+  
+```
+- response
+
+#### 相機異常值
+- endpoint
+`/project/location-month-abnormal`
+- post data
+```
+{
+  "projectTitle": "測試計畫1",
+  "year": 2017,
+  "site": "新竹"
+  "fullCameraLocationMd5": optional
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "projectTitle": "測試計畫1",
+      "site": "新竹",
+      "subSite": "南庄30林班",
+      "cameraLocation": "HC21A",
+      "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
+      "year": 2017,
+      "month": [
+        3,
+        2
+      ],
+      "abnormalType": "其他",
+      "abnormalStartDate": "2017/02/08",
+      "abnormalEndDate": "2017/03/01",
+      "remarks": "資料沒錯，只是測試用"
+    }
+  ]
+}
+```
+
+
 #### 計畫已辨識物種 WF 2.11.2
 
 - endpoint
@@ -237,7 +325,7 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
 - post data
 ```
 {
-  "projectTitle": "$projectTitle" // 計畫名稱，例如：狂犬病監測
+  "projectTitle": "$projectTitle" // 計畫名稱，例如：測試計畫1
 }
 ```
 
@@ -246,20 +334,30 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
 {
   "ret": [
     {
-      "count": 1,
-      "species": "鼬貛"
-    },
-    {
-      "count": 2,
-      "species": "狗"
-    },
-    {
-      "count": 145,
-      "species": "山羌"
-    },
-    {
-      "count": 57,
-      "species": "鼬獾"
+      "species_group": [
+        {
+          "species": "野豬",
+          "count": 20
+        },
+        {
+          "species": "狗",
+          "count": 2
+        },
+        {
+          "species": "山羌",
+          "count": 284
+        },
+        {
+          "species": "鼠",
+          "count": 71
+        },
+        {
+          "species": "鼬獾",
+          "count": 114
+        }
+      ],
+      "total": 491,
+      "modified": 1541500659.92
     }
   ]
 }
