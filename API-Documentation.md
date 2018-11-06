@@ -47,7 +47,7 @@
     "shortTitle": "測1 // 計畫簡稱",
     "funder": "林務局 // 委辦單位",
     "projectId": "FB-test-cameratrap-01 // 計畫編號",
-    "principalInvestimator": "測試principalInvestimator // 計畫主持人",
+    "principalInvestigator": "測試principalInvestigator // 計畫主持人",
     "projectStartDate": "2018-10-15 // 計畫時間：起",
     "projectEndDate": "2018-12-10 // 計畫時間：迄",
     "adminArea": [ // 計畫地區, 見 WF 2.3.7
@@ -83,7 +83,7 @@
         "wgs84dec_y": 23.5,
         "twd97tm2_x": 223456,
         "twd97tm2_y": 2345678,
-        "dailyTestTime": [
+        "dailyTestTime": [ // 可先略過這項
           {
             "since": 1539593959,
             "time": "12:00:00"
@@ -143,12 +143,135 @@ let adminAreaOptions = [
 ];
 ```
 
+#### 影像辨識狀況 (特定年度特定計畫) WF 2.6, WF 2.7, WF 2.8
+fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
+- endpoint
+`/project/location-month-identified-num`
+- post data
+```
+{
+  "year": 2017,
+  "projectTitle": "狂犬病監測",
+  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "_id": "7621f2d15b1fb16ff04424baa6b08831",
+      "cameraLocation": "20A",
+      "projectTitle": "狂犬病監測",
+      "site": "苗栗縣",
+      "subSite": "南庄鄉田美村",
+      "monthly_num": [
+        {
+          "month": 2,
+          "num": 3
+        },
+        {
+          // 另一個月的統計
+          ...
+        },
+        ...
+      ]
+    },
+    {
+      // 另一個 camera location
+      ...
+    },
+    ...
+  ]
+}
+```
+
+#### 影像回收狀況 (特定年度特定計畫) WF 2.6, WF 2.7, WF 2.8
+fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
+- endpoint
+`/project/location-month-retrieved-num`
+- post data
+```
+{
+  "year": 2017,
+  "projectTitle": "狂犬病監測",
+  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "_id": "7621f2d15b1fb16ff04424baa6b08831",
+      "cameraLocation": "20A",
+      "projectTitle": "狂犬病監測",
+      "site": "苗栗縣",
+      "subSite": "南庄鄉田美村",
+      "monthly_num": [
+        {
+          "month": 2,
+          "num": 4
+        },
+        {
+          // 另一個月的統計
+          ...
+        },
+        ...
+      ]
+    },
+    {
+      // 另一個 camera location
+      ...
+    },
+    ...
+  ]
+}
+```
+
+#### 計畫已辨識物種 WF 2.11.2
+
+- endpoint
+`/project/image-species-group`
+
+- post data
+```
+{
+  "projectTitle": "$projectTitle" // 計畫名稱，例如：狂犬病監測
+}
+```
+
+- response
+```
+{
+  "ret": [
+    {
+      "count": 1,
+      "species": "鼬貛"
+    },
+    {
+      "count": 2,
+      "species": "狗"
+    },
+    {
+      "count": 145,
+      "species": "山羌"
+    },
+    {
+      "count": 57,
+      "species": "鼬獾"
+    }
+  ]
+}
+```
+
+
 ### 計畫管理 WF 3
 
 #### 申請新增欄位 WF 3.2.1.c, (WF 3.2.3, WF 3.2.4)
 這塊先跳過
 
-#### update 特定欄位的寫法 WF 3 全體適用
+#### update 特定欄位的寫法 WF 3, WF 4 全體適用
 如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
 **_id**： 必要篩選條件，篩選出欲更新的目標文件；
 **projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
@@ -274,91 +397,6 @@ let adminAreaOptions = [
 - response
 `default db response`
 
-### 特定年度特定計畫的相機位置檔案回收狀況
-fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
-- endpoint
-`/project/location-month-retrieved-num`
-- post data
-```
-{
-  "year": 2017,
-  "projectTitle": "狂犬病監測",
-  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
-}
-```
-- response
-```
-{
-  "ret": [
-    {
-      "_id": "7621f2d15b1fb16ff04424baa6b08831",
-      "cameraLocation": "20A",
-      "projectTitle": "狂犬病監測",
-      "site": "苗栗縣",
-      "subSite": "南庄鄉田美村",
-      "monthly_num": [
-        {
-          "month": 2,
-          "num": 4
-        },
-        {
-          // 另一個月的統計
-          ...
-        },
-        ...
-      ]
-    },
-    {
-      // 另一個 camera location
-      ...
-    },
-    ...
-  ]
-}
-```
-
-### 特定年度特定計畫的多媒體資料辨識狀況
-fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
-- endpoint
-`/project/location-month-identified-num`
-- post data
-```
-{
-  "year": 2017,
-  "projectTitle": "狂犬病監測",
-  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
-}
-```
-- response
-```
-{
-  "ret": [
-    {
-      "_id": "7621f2d15b1fb16ff04424baa6b08831",
-      "cameraLocation": "20A",
-      "projectTitle": "狂犬病監測",
-      "site": "苗栗縣",
-      "subSite": "南庄鄉田美村",
-      "monthly_num": [
-        {
-          "month": 2,
-          "num": 3
-        },
-        {
-          // 另一個月的統計
-          ...
-        },
-        ...
-      ]
-    },
-    {
-      // 另一個 camera location
-      ...
-    },
-    ...
-  ]
-}
-```
 
 ## [檔案上傳](#file-upload)
 
@@ -469,10 +507,11 @@ ProjectInitiator 可建立新計畫的人
 #### 刪除計畫成員 WF 3.6.1.2.d
 暫時略過刪除，API 開發中
 
-## [多媒體資料編輯](#media)
 
-### 上鎖/解鎖資料
-**fullCameraLocationMd5**：location id
+## [資料編輯](#media) WF 4
+
+#### 上鎖/解鎖資料 WF 4.3.2
+**fullCameraLocationMd5**：相機地點 id
 **projectTitle**：計畫名稱，除了當雙保險，還用來限制本操作的權限
 
 
@@ -481,17 +520,17 @@ ProjectInitiator 可建立新計畫的人
 - post data
 ```
 [{
-  "fullCameraLocationMd5": "qwertyuiop",
-  "projectTitle": "測試計畫1",
-  "locked": false,
-  "locked_by": "OrcID_0000-0003-1335-0184",
-  "locked_on": 0
+  "fullCameraLocationMd5": "qwertyuiop", // 相機位置 id
+  "projectTitle": "測試計畫1", // 計畫名稱
+  "locked": false, // 上鎖 true / 解鎖 false
+  "locked_by": "OrcID_0000-0002-7446-3249", // 當下登入的使用者 id
+  "locked_on": Date.now() / 1000 請於前端給值
 }]
 ```
 - response
 `default db response`
 
-### 資料編輯 WF 4
+#### 整份文件更新
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
 **projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
@@ -535,6 +574,8 @@ bulk-update 方法需要特定的 spec for access control
 }]
 ```
 
+#### 部分文件更新請暫時先參考 project 的部分
+
 ### 多媒體資料查詢
 - endpoint
 `/media/annotation/query`
@@ -573,7 +614,8 @@ MongoDB 的 find patterns，可利用 limit 與 skip 分頁。
       }
     ]   
   },
-  "projection": {
+  "
+  ion": {
     "url": "$url",
     "projectTitle": "$projectTitle",
     "cameraLocation": "$cameraLocation"
