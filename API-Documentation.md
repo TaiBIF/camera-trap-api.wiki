@@ -56,6 +56,55 @@
 { ret: [$announcement]}
 ```
 
+#### 計畫總覽 WF 2.2.1
+- endpoint
+`/project/summary-of-all`
+- response
+```
+{
+  "ret": [
+    {
+      "members": [
+        "OrcID_0000-0002-7446-3249"
+      ],
+      "funder": "",
+      "coverImage": null,
+      "earliestRecordTimestamp": null,
+      "projectTitle": "asasasas"
+    },
+    {
+      "members": [
+        "OrcID_0007-0183-5566-2266"
+      ],
+      "funder": "林務局",
+      "coverImage": "http://example.org/kinda_animal_cover.jpg",
+      "earliestRecordTimestamp": null,
+      "projectTitle": "狂犬病監測"
+    },
+    {
+      "members": [
+        "OrcID_0000-0002-7446-3249"
+      ],
+      "funder": "測試-承辦單位",
+      "coverImage": null,
+      "earliestRecordTimestamp": null,
+      "projectTitle": "測試-計畫名稱計畫名稱計畫名稱計畫名稱"
+    },
+    {
+      "members": [
+        "OrcID_0000-0002-7446-3249",
+        "OrcID_0000-0003-1335-0184"
+      ],
+      "funder": "林務局",
+      "coverImage": null,
+      "earliestRecordTimestamp": null,
+      "projectTitle": "測試計畫1"
+    }
+  ]
+}
+```
+
+
 ### 新增計畫 WF 2.3
 #### 新增前
 由於權限控制機制會依使用者在特定計畫的角色決定使用者可進行的操作，使用者在新增計畫前必須要被設定為新計畫的 Project Manager。前提是計畫名稱不存在，也沒有其他使用者擁有與此計畫相關的任何角色。
@@ -175,15 +224,16 @@ let adminAreaOptions = [
 ```
 
 #### 影像辨識狀況 (特定年度特定計畫) WF 2.6, WF 2.7, WF 2.8
-fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
+fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針對所有 sites 與 camera locations 進行統計
 - endpoint
 `/project/location-month-identified-num`
 - post data
 ```
 {
   "year": 2017,
-  "projectTitle": "狂犬病監測",
-  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
+  "projectTitle": "測試計畫1",
+  "site": "新竹", // optional
+  "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c" // optional
 }
 ```
 - response
@@ -196,6 +246,9 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
       "projectTitle": "狂犬病監測",
       "site": "苗栗縣",
       "subSite": "南庄鄉田美村",
+      "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831",
+      "wgs84dec_x": 121.5,
+      "wgs84dec_y": 23.56,
       "monthly_num": [
         {
           "month": 2,
@@ -218,15 +271,16 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
 ```
 
 #### 影像回收狀況 (特定年度特定計畫) WF 2.6, WF 2.7, WF 2.8
-fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 camera locations 進行統計
+fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針對所有 sites 與 camera locations 進行統計
 - endpoint
 `/project/location-month-retrieved-num`
 - post data
 ```
 {
   "year": 2017,
-  "projectTitle": "狂犬病監測",
-  "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831"
+  "projectTitle": "測試計畫1",
+  "site": "新竹", // optional
+  "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c" // optional
 }
 ```
 - response
@@ -239,6 +293,9 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
       "projectTitle": "狂犬病監測",
       "site": "苗栗縣",
       "subSite": "南庄鄉田美村",
+      "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831",
+      "wgs84dec_x": 121.5,
+      "wgs84dec_y": 23.56,
       "monthly_num": [
         {
           "month": 2,
@@ -288,7 +345,7 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
 {
   "projectTitle": "測試計畫1",
   "year": 2017,
-  "site": "新竹"
+  "site": "新竹", // 20181108 已改為 optional
   "fullCameraLocationMd5": optional
 }
 ```
@@ -302,6 +359,8 @@ fullCameraLocationMd5 值為 optional, 若不給定此值，則會針對所有 c
       "subSite": "南庄30林班",
       "cameraLocation": "HC21A",
       "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
+      "wgs84dec_x": 121.5,
+      "wgs84dec_y": 23.56,
       "year": 2017,
       "month": [
         3,
@@ -608,27 +667,431 @@ ProjectInitiator 可建立新計畫的人
 
 ## [資料編輯](#media) WF 4
 
-#### 上鎖/解鎖資料 WF 4.3.2
+#### 資料篩選 WF 4.2
+***fullCameraLocationMd5*** optional, 拿掉此值會得到所有相機位置資料
+***date_time_original_timestamp*** optional
+- endpoint
+/media/annotation/query
+- post data
+```
+{
+  "query": {
+    "projectTitle": "測試計畫1",
+    "site": "苗栗",
+    "fullCameraLocationMd5": {
+      "$in": [fullCameraLocationMd5_1, ...]
+    },
+    "date_time_original_timestamp": {
+      "$gte": 4.2.1.c 選取的起始時間timestamp, optional
+      "$lte": 4.2.1.c 選取的結束時間timestamp, optional
+    }
+  },
+  "projection": {
+    "projectTitle": true,
+    "site": true,
+    "subSite": true,
+    "cameraLocation": true,
+    "fullCameraLocationMd5": true,
+    "tokens.data.key": true,
+    "tokens.data.label": true,
+    "tokens.data.value": true,
+    "corrected_date_time": true,
+    "date_time_corrected_timestamp": true,
+    "url": true
+  },
+  "limit": 1000, // 視前端效能調整數字, WF 4.6.1.a
+  "skip": 0 (for page 1, 1000 for page 2, ... etc.)
+}
+```
+
+- response
+
+limit 與 skip 限制的是回傳的 results 數，單位是多媒體標註文件 media annotation(以下簡稱annotation)。
+annotation 下會有 tokens，每個 token 是表格資料裡的一個 row。
+tokens.data 的每個物件即額外欄位
+
+表格資料欄位與對應的回傳資料：
+
+date_time_corrected_timestamp 便於計算連續照片是否為連拍用
+
+不允許內容更動的欄位
+-- 樣區：\$site + ["-" + subSite]
+-- 相機位置：\$cameraLocation
+-- 檔名：base name of \$url
+-- 時間：\$corrected_date_time
+允許內容更動的欄位
+-- tokens.data
+
+Required:
+-- 物種: data.key == species
+其他要顯示的部分(含要顯示的欄位與順序)則參考 project.dataFieldEnabled
+-- 性別: data.key == sex
+-- 年齡: data.key == lifeStage
+-- 角況: data.key == antler
+
+
+```
+{
+  "results": [
+    ...,
+    {
+      "_id": "11053ee0ec864feca68e7bf8932dd23e",
+      "tokens": [
+        {
+          "data": [
+            {
+              "key": "species",
+              "value": "山羌",
+              "label": ""
+            },
+            {
+              "key": "sex",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "lifeStage",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "id",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "category",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "sciName",
+              "value": "Muntiacus reevesi micrurus",
+              "label": ""
+            },
+            {
+              "key": "behavior",
+              "value": "NA",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "data": [
+            {
+              "key": "species",
+              "value": "山羌",
+              "label": ""
+            },
+            {
+              "key": "sex",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "lifeStage",
+              "value": "non-adult",
+              "label": ""
+            },
+            {
+              "key": "id",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "category",
+              "value": "NA",
+              "label": ""
+            },
+            {
+              "key": "sciName",
+              "value": "Muntiacus reevesi micrurus",
+              "label": ""
+            },
+            {
+              "key": "behavior",
+              "value": "NA",
+              "label": ""
+            }
+          ]
+        }
+      ],
+      "url": "images/orig/測試計畫1/苗栗/南庄鄉田美村/HC20A/IMG_0064_1486661309.jpg",
+      "url_md5": "11053ee0ec864feca68e7bf8932dd23e",
+      "projectTitle": "測試計畫1",
+      "site": "苗栗",
+      "subSite": "南庄鄉田美村",
+      "cameraLocation": "HC20A",
+      "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
+      "corrected_date_time": "2017-02-09 17:28:29"
+    }
+    ...
+  ]
+}
+    
+```
+
+#### 相機位置資料是否上鎖 WF 4.2.1.b
+查詢相機位置資料已上鎖/上鎖者是誰
+- endpoint
+`/camera-location/data-lock/locked`
+- post data
+```
+{
+  "projectTitle": "測試計畫1", // required 計畫名稱
+  "site": "苗栗", // optional 樣區名稱
+  "subSite": "南庄30林班", // optional 子樣區名稱
+  "fullCameraLocationMd5": null, // optional 相機位置 ID
+}
+```
+- response
+```
+{
+  "ret": [
+    {
+      "cameraLocationDataLock": {
+        "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
+        "projectTitle": "測試計畫1",
+        "locked": true,
+        "locked_by": {
+          "user_id": "OrcID_0000-0002-7446-3249",
+          "name": "Thomas Yu",
+          "email": "XXXX@XXXX.XXX"
+        },
+        "locked_on": 0,
+        "site": "苗栗",
+        "subSite": "南庄鄉田美村",
+        "cameraLocation": "HC20A"
+      }
+    },
+    {
+      "cameraLocationDataLock": {
+        "fullCameraLocationMd5": "8c0223d81f4958ddc3a776e0c7337e4c",
+        "projectTitle": "測試計畫1",
+        "locked": true,
+        "locked_by": {
+          "user_id": "OrcID_0000-0002-7446-3249",
+          "name": "Thomas Yu",
+          "email": "XXXX@XXXX.XXX"
+        },
+        "locked_on": 0,
+        "site": "苗栗",
+        "subSite": "南庄鄉田美村",
+        "cameraLocation": "HC20B"
+      }
+    },
+    {
+      "cameraLocationDataLock": {
+        "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
+        "projectTitle": "測試計畫1",
+        "locked": true,
+        "locked_by": {
+          "user_id": "OrcID_0000-0002-7446-3249",
+          "name": "Thomas Yu",
+          "email": "XXXX@XXXX.XXX"
+        },
+        "locked_on": 0,
+        "site": "新竹",
+        "subSite": "南庄30林班",
+        "cameraLocation": "HC21A"
+      }
+    }
+  ]
+}
+```
+
+
+#### 編輯模式, 鎖相機位置 WF 4.3.2
 **fullCameraLocationMd5**：相機地點 id
 **projectTitle**：計畫名稱，除了當雙保險，還用來限制本操作的權限
 
-
+後端機制會在 bulk-replace 批次更新相機位置上鎖狀態前，檢查相機位置是否已被其他人鎖定。欲鎖定的多個相機位置中，只要有一個已被他人鎖定，整個鎖定流程都會失敗
 - endpoint
 `/camera-location/data-lock/bulk-replace`
 - post data
 ```
-[{
-  "fullCameraLocationMd5": "qwertyuiop", // 相機位置 id
-  "projectTitle": "測試計畫1", // 計畫名稱
-  "locked": false, // 上鎖 true / 解鎖 false
-  "locked_by": "OrcID_0000-0002-7446-3249", // 當下登入的使用者 id
-  "locked_on": Date.now() / 1000 請於前端給值
-}]
+[
+  {
+    "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c", // 相機位置 id
+    "projectTitle": "測試計畫1", // 計畫名稱
+    "locked": false, // 上鎖 true / 解鎖 false
+    "locked_by": "OrcID_0000-0002-7446-3249", // 當下登入的使用者 id
+    "locked_on": Date.now() / 1000 請於前端給值
+  },
+  {
+    // 更多相機位置
+  },
+  ...
+]
 ```
 - response
 `default db response`
 
-#### 整份文件更新
+#### 編輯模式, 儲存按鈕 WF 4.3.2.c
+更新 WF 4.2 response 的資料 annotation > tokens[] > data[]
+使用者上傳的資料有可能包含不在 WF 3.2 允許的欄位，需要將之保留，因此要用特定的 update 寫法。
+- endpoint
+`/media/annotation/bulk-update`
+- post data
+根據 WF 4.2 回傳的資料（要注意 array items 的順序）修改現有的 tokens.data
+```
+[
+  {
+    "_id": "11053ee0ec864feca68e7bf8932dd23e", // annotation 中的 _id 或 url_md5 (兩個值相同)
+    "projectTitle": "測試計畫1", // annotation 中的 projectTitle
+    "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17", // annotation 中的 fullCameraLocationMd5
+    "$set": {
+      "tokens.0.data.2.value": "Adult", // 設定annotation下的第1個token的第3項資料值
+      "tokens.1.data.1.value": "F" // 設定annotation下的第2個token的第2項資料
+    }
+  },
+  {
+    // 更新另一個 annotation 資料
+  },
+  ...
+]
+```
+複製一列並貼上 by 增加一組 tokens, WF 4.10.2, WF 4.10.3
+```
+[
+  {
+    "_id": "11053ee0ec864feca68e7bf8932dd23e",
+    "projectTitle": "測試計畫1",
+    "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
+    "$push": {
+      "tokens": {
+        "data": [
+          {
+            "key": "species",
+            "label": "物種",
+            "value": // 複製過來的值,
+          },
+          {
+            // 其他複製過來的 data
+          },
+          ...
+        ],
+        "token_id": uuid(),
+        "species_shortcut": "...", // data.key == species 的 data.value
+        "bbox": {
+          "full_scope": true,
+          "original_point": "topleft"
+        },
+        "meta": {
+          "virtual_individual_id": uuid(),
+          "virtual_part_id": uuid()
+        }
+        "description_level": "individual",
+        "token_error_flag": true // 複製過來的值,
+        "video_paused_at": null
+      }
+    }
+  },
+  {
+    // 針對更多的 annotations ...
+  },
+  ...
+]
+```
+
+- response
+`default db response`
+
+#### 編輯模式 操作相關 下拉物種清單（與其他有固定選項的欄位） WF 4.9
+取得特定計畫設定的所有欄位相關資訊
+- endpoint
+`/project/data-fields`
+
+- post data
+```
+{
+  "projectTitle": "測試計畫1"
+}
+```
+
+- response
+```
+{
+  "ret": [
+    {
+      "_id": null,
+      "speciesList": [ // 必填欄位，label:物種, key:species
+        "山羌",
+        "水鹿",
+        "鼬獾",
+        "定時測試",
+        "工作照",
+        "空拍"
+      ],
+      "dailyTestTime": [ // 每日拍攝測試照的時間, 24 時制
+        {
+          "since": 1539593959,
+          "time": "12:00:00"
+        }
+      ],
+      "fieldDetails": [ // 其他可選欄位
+        {
+          "_id": "lifeStage",
+          "key": "lifeStage",
+          "label": "年齡",
+          "description": "string",
+          "widget_type": "select", // 如果是 select, 則會需要 options
+          "widget_select_options": [
+            "Young",
+            "Adult",
+            "Unknown"
+          ],
+          "created": 1541401451.944,
+          "modified": 1541401451.944,
+          "widget_date_format": null
+        },
+        {
+          "_id": "sex",
+          "key": "sex",
+          "label": "性別",
+          "description": "string",
+          "widget_type": "select",
+          "widget_select_options": [
+            "M",
+            "F",
+            "Unknown"
+          ],
+          "created": 1541401451.944,
+          "modified": 1541401451.944,
+          "widget_date_format": null
+        },
+        {
+          "_id": "antler",
+          "key": "antler",
+          "label": "角況",
+          "description": "string",
+          "widget_type": "select",
+          "widget_select_options": [
+            "TBD",
+            "Unknown"
+          ],
+          "created": 1541401451.944,
+          "modified": 1541401451.944,
+          "widget_date_format": null
+        },
+        {
+          "_id": "remarks",
+          "key": "remarks",
+          "label": "備註",
+          "description": "其他相關內容",
+          "widget_type": "text", // 文字欄位，不做任何內容檢查
+          "created": 1541401451.944,
+          "modified": 1541401451.944,
+          "widget_select_options": null,
+          "widget_date_format": null
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 整份文件更新 (可以先不管這邊)
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
 **projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
@@ -672,7 +1135,6 @@ bulk-update 方法需要特定的 spec for access control
 }]
 ```
 
-#### 部分文件更新請暫時先參考 project 的部分
 
 ### 多媒體資料查詢
 - endpoint
