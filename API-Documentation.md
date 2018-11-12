@@ -1,3 +1,5 @@
+修訂中版本 https://hackmd.io/91ZuJL2uR8-7zuA750U5mw?both# (每日更新到此）
+
 ## API ROOT
 `/api`
 
