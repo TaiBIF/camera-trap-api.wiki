@@ -669,9 +669,363 @@ ProjectInitiator 可建立新計畫的人
 
 ## [資料編輯](#media) WF 4
 
+#### 版本紀錄 WF 4.1.3.4, WF 4.16
+目前設計是針對檔案，由於每個檔案可能有 1~N 個 tokens，故每個 revisions 也可能有  1~N 個 tokens。
+- endpoint
+`/annotation-revision/query`
+- post data
+```
+{
+  "query": {
+    "_id": "11053ee0ec864feca68e7bf8932dd23e" // url_md5
+  },
+  "sort": {
+    "revisions.created": 1
+  }
+}
+```
+- response
+```
+{
+  "results": [
+    {
+      "_id": "11053ee0ec864feca68e7bf8932dd23e",
+      "revisions": [
+        {
+          "modifiedBy": "OrcID_0000-0002-7446-3249",
+          "created": 1542014474.531,
+          "tokens": [
+            { // 可直接用於 restore 的資料單元
+              "data": [ 
+                {
+                  "key": "species",
+                  "label": "物種",
+                  "value": "山羌",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "sex",
+                  "label": "性別",
+                  "value": "NA",
+                  "data_error_flag": true,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "lifeStage",
+                  "label": "年齡",
+                  "value": "NA",
+                  "data_error_flag": true,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "id",
+                  "label": "id",
+                  "value": "NA",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "category",
+                  "label": "category",
+                  "value": "NA",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "sciName",
+                  "label": "sciName",
+                  "value": "Muntiacus reevesi micrurus",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "behavior",
+                  "label": "behavior",
+                  "value": "NA",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                }
+              ],
+              "summary": { // 用於介面顯示的 revision 摘要
+                "species": "山羌",
+                "sex": "NA",
+                "lifeStage": "NA",
+                "id": "NA",
+                "category": "NA",
+                "sciName": "Muntiacus reevesi micrurus",
+                "behavior": "NA"
+              }
+            },
+            { // 同張照片的第 2 筆 record
+              "data": [ 
+                {
+                  "key": "species",
+                  "label": "物種",
+                  "value": "山羌",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "sex",
+                  "label": "性別",
+                  "value": "NA",
+                  "data_error_flag": true,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "lifeStage",
+                  "label": "年齡",
+                  "value": "non-adult",
+                  "data_error_flag": true,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "id",
+                  "label": "id",
+                  "value": "NA",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "category",
+                  "label": "category",
+                  "value": "NA",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "sciName",
+                  "label": "sciName",
+                  "value": "Muntiacus reevesi micrurus",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                },
+                {
+                  "key": "behavior",
+                  "label": "behavior",
+                  "value": "NA",
+                  "data_error_flag": false,
+                  "last_validated_timestamp": 1542014471.053,
+                  "unit": "",
+                  "context": "camera-trap"
+                }
+              ],
+              "summary": { // 同照片第二筆資料用於介面顯示的摘要
+                "species": "山羌",
+                "sex": "NA",
+                "lifeStage": "non-adult",
+                "id": "NA",
+                "category": "NA",
+                "sciName": "Muntiacus reevesi micrurus",
+                "behavior": "NA"
+              }
+            }
+          ]
+        }
+      ],
+      "url_md5": "11053ee0ec864feca68e7bf8932dd23e"
+    },
+    ... // 下一個 revision
+  ]
+}
+```
+
+#### 版本紀錄 還原成此版本 WF 4.16.2
+- endpoint
+`/annotation-revision/restore`
+- post data
+```
+{
+  "url_md5": "11053ee0ec864feca68e7bf8932dd23e",
+  "revision_tokens": [ // 整個 revisions.tokens 搬過來，筆數問題會在後端處理
+    {
+      "data": [
+        {
+          "key": "species",
+          "label": "物種",
+          "value": "山羌",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "sex",
+          "label": "性別",
+          "value": "NA",
+          "data_error_flag": true,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "lifeStage",
+          "label": "年齡",
+          "value": "NA",
+          "data_error_flag": true,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "id",
+          "label": "id",
+          "value": "NA",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "category",
+          "label": "category",
+          "value": "NA",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "sciName",
+          "label": "sciName",
+          "value": "Muntiacus reevesi micrurus",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "behavior",
+          "label": "behavior",
+          "value": "NA",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        }
+      ],
+      "summary": {
+        "species": "山羌",
+        "sex": "NA",
+        "lifeStage": "NA",
+        "id": "NA",
+        "category": "NA",
+        "sciName": "Muntiacus reevesi micrurus",
+        "behavior": "NA"
+      }
+    },
+    {
+      "data": [
+        {
+          "key": "species",
+          "label": "物種",
+          "value": "山羌",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "sex",
+          "label": "性別",
+          "value": "NA",
+          "data_error_flag": true,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "lifeStage",
+          "label": "年齡",
+          "value": "non-adult",
+          "data_error_flag": true,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "id",
+          "label": "id",
+          "value": "NA",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "category",
+          "label": "category",
+          "value": "NA",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "sciName",
+          "label": "sciName",
+          "value": "Muntiacus reevesi micrurus",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        },
+        {
+          "key": "behavior",
+          "label": "behavior",
+          "value": "NA",
+          "data_error_flag": false,
+          "last_validated_timestamp": 1542014471.053,
+          "unit": "",
+          "context": "camera-trap"
+        }
+      ],
+      "summary": {
+        "species": "山羌",
+        "sex": "NA",
+        "lifeStage": "non-adult",
+        "id": "NA",
+        "category": "NA",
+        "sciName": "Muntiacus reevesi micrurus",
+        "behavior": "NA"
+      }
+    }
+  ]
+}
+```
+- response
+`default mongodb response`
+
 #### 資料篩選 WF 4.2
 ***fullCameraLocationMd5*** optional, 拿掉此值會得到所有相機位置資料
-***date_time_original_timestamp*** optional
+***date_time_corrected_timestamp*** optional
 - endpoint
 /media/annotation/query
 - post data
@@ -683,7 +1037,7 @@ ProjectInitiator 可建立新計畫的人
     "fullCameraLocationMd5": {
       "$in": [fullCameraLocationMd5_1, ...]
     },
-    "date_time_original_timestamp": {
+    "date_time_corrected_timestamp": {
       "$gte": 4.2.1.c 選取的起始時間timestamp, optional
       "$lte": 4.2.1.c 選取的結束時間timestamp, optional
     }
@@ -726,10 +1080,12 @@ date_time_corrected_timestamp 便於計算連續照片是否為連拍用
 
 Required:
 -- 物種: data.key == species
-其他要顯示的部分(含要顯示的欄位與順序)則參考 project.dataFieldEnabled
+其他要顯示的部分(含要顯示的欄位與順序)，請參考計畫啟用的自訂欄位 project.dataFieldEnabled
 -- 性別: data.key == sex
 -- 年齡: data.key == lifeStage
 -- 角況: data.key == antler
+-- 備註: data.key == remarks
+除了以上必要欄位與啟用的自訂欄位，剩下的都「不要顯示」在編輯表單
 
 
 ```
@@ -744,37 +1100,37 @@ Required:
             {
               "key": "species",
               "value": "山羌",
-              "label": ""
+              "label": "物種"
             },
             {
               "key": "sex",
               "value": "NA",
-              "label": ""
+              "label": "性別"
             },
             {
               "key": "lifeStage",
               "value": "NA",
-              "label": ""
+              "label": "年齡"
             },
             {
               "key": "id",
               "value": "NA",
-              "label": ""
+              "label": "id"
             },
             {
               "key": "category",
               "value": "NA",
-              "label": ""
+              "label": "category"
             },
             {
               "key": "sciName",
               "value": "Muntiacus reevesi micrurus",
-              "label": ""
+              "label": "sciName"
             },
             {
               "key": "behavior",
               "value": "NA",
-              "label": ""
+              "label": "behavior"
             }
           ]
         },
@@ -783,37 +1139,37 @@ Required:
             {
               "key": "species",
               "value": "山羌",
-              "label": ""
+              "label": "物種"
             },
             {
               "key": "sex",
               "value": "NA",
-              "label": ""
+              "label": "性別"
             },
             {
               "key": "lifeStage",
               "value": "non-adult",
-              "label": ""
+              "label": "年齡"
             },
             {
               "key": "id",
               "value": "NA",
-              "label": ""
+              "label": "id"
             },
             {
               "key": "category",
               "value": "NA",
-              "label": ""
+              "label": "category"
             },
             {
               "key": "sciName",
               "value": "Muntiacus reevesi micrurus",
-              "label": ""
+              "label": "sciName"
             },
             {
               "key": "behavior",
               "value": "NA",
-              "label": ""
+              "label": "behavior"
             }
           ]
         }
@@ -999,8 +1355,10 @@ Required:
 - response
 `default db response`
 
-#### 編輯模式 操作相關 下拉物種清單（與其他有固定選項的欄位） WF 4.9
-取得特定計畫設定的所有欄位相關資訊
+### 編輯模式 操作相關
+#### 下拉物種清單（與其他有固定選項的欄位） WF 4.5, WF 4.9
+#### 取得特定計畫要顯示的所有欄位 WF 4.1.3
+含必要欄位 (species)、已啟用的自訂欄位 (dataFieldEnabled) 與欄位允許內容資訊
 - endpoint
 `/project/data-fields`
 
@@ -1031,7 +1389,7 @@ Required:
           "time": "12:00:00"
         }
       ],
-      "fieldDetails": [ // 其他可選欄位
+      "fieldDetails": [ // 其他啟用欄位
         {
           "_id": "lifeStage",
           "key": "lifeStage",
