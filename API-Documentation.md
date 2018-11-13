@@ -864,9 +864,9 @@ ProjectInitiator 可建立新計畫的人
 ```
 {
   "url_md5": "11053ee0ec864feca68e7bf8932dd23e",
-  "revision_tokens": [ // 整個 revisions.tokens 搬過來，筆數問題會在後端處理
+  "revision_tokens": [ // 選定要還原的 revision 下的 tokens 直接搬過來，其餘後端處理
     {
-      "data": [
+      "data": [ 
         {
           "key": "species",
           "label": "物種",
@@ -942,7 +942,7 @@ ProjectInitiator 可建立新計畫的人
       }
     },
     {
-      "data": [
+      "data": [ 
         {
           "key": "species",
           "label": "物種",
