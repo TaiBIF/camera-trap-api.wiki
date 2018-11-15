@@ -667,7 +667,7 @@ ProjectInitiator 可建立新計畫的人
 ## [資料編輯](#media) WF 4
 
 #### 版本紀錄 WF 4.1.3.4, WF 4.16
-目前設計是針對檔案，由於每個檔案可能有 1~N 個 tokens，故每個 revisions 也可能有  1~N 個 tokens。
+目前設計是針對檔案，由於每個檔案可能有 1-N 個 tokens，故每個 revisions 也可能有  1-N 個 tokens。
 - endpoint
 `/annotation-revision/query`
 - post data
