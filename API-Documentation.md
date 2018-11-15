@@ -243,31 +243,29 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
 {
   "ret": [
     {
-      "_id": "7621f2d15b1fb16ff04424baa6b08831",
-      "cameraLocation": "20A",
-      "projectTitle": "狂犬病監測",
-      "site": "苗栗縣",
-      "subSite": "南庄鄉田美村",
-      "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831",
-      "wgs84dec_x": 121.5,
-      "wgs84dec_y": 23.56,
+      "_id": "4d3d38693056909db46c564531a63e8c",
+      "projectTitle": "測試計畫1",
+      "site": "新竹",
+      "subSite": "南庄30林班",
+      "cameraLocation": "HC21A",
       "monthly_num": [
         {
-          "month": 2,
-          "num": 3
+          "month": 3,
+          "num": 6
         },
         {
-          // 另一個月的統計
-          ...
+          "month": 2,
+          "num": 115
         },
-        ...
-      ]
-    },
-    {
-      // 另一個 camera location
-      ...
-    },
-    ...
+        {
+          "month": 1,
+          "num": 21
+        }
+      ],
+      "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
+      "wgs84dec_x": 122.563,
+      "wgs84dec_y": 23.7
+    }
   ]
 }
 ```
@@ -290,31 +288,29 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
 {
   "ret": [
     {
-      "_id": "7621f2d15b1fb16ff04424baa6b08831",
-      "cameraLocation": "20A",
-      "projectTitle": "狂犬病監測",
-      "site": "苗栗縣",
-      "subSite": "南庄鄉田美村",
-      "fullCameraLocationMd5": "7621f2d15b1fb16ff04424baa6b08831",
-      "wgs84dec_x": 121.5,
-      "wgs84dec_y": 23.56,
+      "_id": "4d3d38693056909db46c564531a63e8c",
+      "projectTitle": "測試計畫1",
+      "site": "新竹",
+      "subSite": "南庄30林班",
+      "cameraLocation": "HC21A",
       "monthly_num": [
         {
-          "month": 2,
-          "num": 4
+          "month": 3,
+          "num": 6
         },
         {
-          // 另一個月的統計
-          ...
+          "month": 2,
+          "num": 115
         },
-        ...
-      ]
-    },
-    {
-      // 另一個 camera location
-      ...
-    },
-    ...
+        {
+          "month": 1,
+          "num": 21
+        }
+      ],
+      "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
+      "wgs84dec_x": 122.563,
+      "wgs84dec_y": 23.7
+    }
   ]
 }
 ```
@@ -397,28 +393,29 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
     {
       "species_group": [
         {
-          "species": "野豬",
-          "count": 20
+          "species": "松鼠",
+          "count": 3
         },
         {
-          "species": "狗",
-          "count": 2
+          "species": "獼猴",
+          "count": 63
         },
         {
-          "species": "山羌",
-          "count": 284
+          "species": "食蟹獴",
+          "count": 3
         },
         {
-          "species": "鼠",
-          "count": 71
+          "species": "無法辨識",
+          "count": 3
         },
+        ...,
         {
           "species": "鼬獾",
-          "count": 114
+          "count": 150
         }
       ],
-      "total": 491,
-      "modified": 1541500659.92
+      "total": 1895,
+      "modified": 1542014476.298
     }
   ]
 }
@@ -677,7 +674,7 @@ ProjectInitiator 可建立新計畫的人
 ```
 {
   "query": {
-    "_id": "11053ee0ec864feca68e7bf8932dd23e" // url_md5
+    "_id": "11053ee0ec864feca68e7bf8932dd23e" // url_md5 = _id from WF 4.2 /media/annotation/query
   },
   "sort": {
     "revisions.created": 1
@@ -1273,8 +1270,6 @@ Required:
     "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c", // 相機位置 id
     "projectTitle": "測試計畫1", // 計畫名稱
     "locked": false, // 上鎖 true / 解鎖 false
-    "locked_by": "OrcID_0000-0002-7446-3249", // 當下登入的使用者 id
-    "locked_on": Date.now() / 1000 請於前端給值
   },
   {
     // 更多相機位置
