@@ -1153,7 +1153,8 @@ ProjectInitiator 可建立新計畫的人
     "corrected_date_time": true,
     "date_time_corrected_timestamp": true,
     "url": true,
-    "low_quality_url": true
+    "low_quality_url": true,
+    "imageUrlPrefix": true
   },
   "limit": 1000, // 視前端效能調整數字, WF 4.6.1.a
   "skip": 0 (for page 1, 1000 for page 2, ... etc.)
@@ -1282,7 +1283,8 @@ Required:
       "cameraLocation": "HC20A",
       "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
       "corrected_date_time": "2017-02-09 17:28:29",
-      "low_quality_url": "some low quality image url"
+      "low_quality_url": "some low quality image url",
+      "imageUrlPrefix": "https://....."
     }
     ...
   ]
