@@ -1,7 +1,7 @@
 修訂中版本 https://hackmd.io/91ZuJL2uR8-7zuA750U5mw?both# (每日更新到此 wiki）
 
-## API ROOT
-`/api`
+## API DEV BASE URL
+`https://api-dev.camera-trap.tw/v0.8`
 
 ## [登入](#login)
 ### 讓後端取得權限
@@ -43,6 +43,10 @@
 - response
 `{"ret": [$project_metadata, ...]}`
 
+### 計畫首頁 (sort of) WF 2.4
+列出單一計畫的所有訊息 (含樣區、子樣區與相機位置)
+- endpoint
+GET `project/${projectTitle}`
 
 ### 系統公告 WF 2.2.1
 #### 塞資料（介面上好像不用管）
