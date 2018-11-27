@@ -21,7 +21,7 @@ Welcome to the camera-trap-api wiki!
     - [創用CC授權選項](https://github.com/TaiBIF/camera-trap-api/wiki/creative-commons-options) WF 2.3.7
   - [影像回收狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/retrieval-status)  WF 2.6, WF 2.7, WF 2.8
   - [影像辨識狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/identification-status) WF 2.6, WF 2.7, WF 2.8
-  - [計畫已辨識物種](計畫已辨識物種 WF 2.11.2) WF 2.11.2
+  - [計畫已辨識物種](https://github.com/TaiBIF/camera-trap-api/wiki/image-species-group) WF 2.11.2
 
 計畫管理 WF3
   - [申請新增欄位](https://github.com/TaiBIF/camera-trap-api/wiki/applying-for-a-new-field)  WF 3.2.1.c, (WF 3.2.3, WF 3.2.4)
