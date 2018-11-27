@@ -16,6 +16,7 @@ use `https://api-dev.camera-trap.tw/v0.8`
     - [創用CC授權選項](https://github.com/TaiBIF/camera-trap-api/wiki/creative-commons-options) WF 2.3.7
   - [影像回收狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/retrieval-status)  WF 2.6, WF 2.7, WF 2.8
   - [影像辨識狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/identification-status) WF 2.6, WF 2.7, WF 2.8
+  - [相機異常回報](https://github.com/TaiBIF/camera-trap-api/wiki/abnormal-data-bulk-replace) WF 2.10.1
   - [計畫已辨識物種](https://github.com/TaiBIF/camera-trap-api/wiki/image-species-group) WF 2.11.2
 
 計畫管理 WF3
@@ -24,12 +25,13 @@ use `https://api-dev.camera-trap.tw/v0.8`
   - [計畫成員](https://github.com/TaiBIF/camera-trap-api/wiki/project-user)
   - [相機位置編輯](https://github.com/TaiBIF/camera-trap-api/wiki/camera-localtion-array-item-editing)
   - [相機異常值](https://github.com/TaiBIF/camera-trap-api/wiki/location-month-abnormal)
-  - [相機異常回報](https://github.com/TaiBIF/camera-trap-api/wiki/abnormal-data-bulk-replace) WF 2.10.1
 
-[資料編輯](https://github.com/TaiBIF/camera-trap-api/wiki/annotation) WF 4
+資料編輯 WF4
+  - [資料編輯](https://github.com/TaiBIF/camera-trap-api/wiki/annotation) WF 4
   - [多媒體資料查詢](https://github.com/TaiBIF/camera-trap-api/wiki/media-annotation-query)
 
-[檔案上傳](https://github.com/TaiBIF/camera-trap-api/wiki/file-upload) WF 5.3
+檔案上傳 WF5
+  - [檔案上傳](https://github.com/TaiBIF/camera-trap-api/wiki/file-upload) WF 5.3
 
 [聯絡我們](https://github.com/TaiBIF/camera-trap-api/wiki/contact-us)
 
