@@ -12,7 +12,7 @@
   - WF 2.3.7 [計畫地區](https://github.com/TaiBIF/camera-trap-api/wiki/admin-area-options)
     - [創用CC授權選項](https://github.com/TaiBIF/camera-trap-api/wiki/creative-commons-options)
   - WF 2.6, WF 2.7, WF 2.8 [影像回收狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/retrieval-status)
-  - WF 2.6, WF 2.7, WF 2.8[影像辨識狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/identification-status)
+  - WF 2.6, WF 2.7, WF 2.8 [影像辨識狀況 (特定年度特定計畫)](https://github.com/TaiBIF/camera-trap-api/wiki/identification-status)
   - WF 2.10.1 [相機異常回報](https://github.com/TaiBIF/camera-trap-api/wiki/abnormal-data-bulk-replace)
   - WF 2.11.2[計畫已辨識物種](https://github.com/TaiBIF/camera-trap-api/wiki/image-species-group)
 
