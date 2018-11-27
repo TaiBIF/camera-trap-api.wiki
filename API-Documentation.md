@@ -1,4 +1,4 @@
-修訂中版本 https://hackmd.io/91ZuJL2uR8-7zuA750U5mw?both# (每日更新到此 wiki）
+已停止更新。請到各相關章節編輯。
 
 ## API DEV BASE URL
 `https://api-dev.camera-trap.tw/v0.8`
