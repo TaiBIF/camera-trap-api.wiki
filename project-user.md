@@ -15,19 +15,6 @@ OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID �
 - response
 `default db response`
 
-##### 角色對應表
-
-```
-// 計畫相關角色 (允許在 3.6.1.1 加入)
-ProjectManager 計畫管理員
-Researcher 研究人員
-ResearchAssistant 研究助理
-CaseOfficer 林管處承辦人
-
-// 機能型角色 (不允許在 3.6.1.1 加入)
-SysAdmin 系統管理員
-ProjectInitiator 可建立新計畫的人
-```
 
 #### 列出計畫下的所有成員資訊(總筆數即成員數) WF 3.6.1.2
 - endpoint
