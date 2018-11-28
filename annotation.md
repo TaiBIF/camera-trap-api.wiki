@@ -353,6 +353,34 @@
 - response
 `default mongodb response`
 
+#### 錯誤提示 WF 4.17
+一次取得所有樣區是否有錯誤
+- method GET
+- endpoint
+`/project/{id}/multimedia-annotation-error-sites`
+- response
+```
+{
+  "results": [
+    {
+      "site": "新竹",
+      "subSite": "南庄30林班",
+      "errorCount": 142
+    },
+    {
+      "site": "臺東處",
+      "subSite": "NULL",
+      "errorCount": 2127
+    },
+    {
+      "site": "苗栗",
+      "subSite": "南庄鄉田美村",
+      "errorCount": 735
+    }
+  ]
+}
+```
+
 #### 資料篩選 WF 4.2
 ***fullCameraLocationMd5*** optional, 拿掉此值會得到所有相機位置資料
 ***date_time_corrected_timestamp*** optional
