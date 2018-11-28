@@ -2,8 +2,8 @@
 
 ```
 // 計畫相關角色 (允許在 3.6.1.1 加入)
-ProjectManager 計畫管理員
-Researcher 研究人員
+ProjectManager 計畫管理員（初始權限等同研究人員）
+Researcher 研究人員（初始權限等同計畫管理員）
 ResearchAssistant 研究助理
 CaseOfficer 林管處承辦人
 
