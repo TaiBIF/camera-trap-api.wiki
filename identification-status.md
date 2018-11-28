@@ -6,7 +6,7 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
 ```
 {
   "year": 2017,
-  "projectTitle": "測試計畫1",
+  "projectId": "12ff1adf-5523-49df-b91b-854e2bf6bb2c", // 不再使用 projectTitle
   "site": "新竹", // optional
   "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c" // optional
 }
@@ -17,6 +17,7 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
   "ret": [
     {
       "_id": "4d3d38693056909db46c564531a63e8c",
+      "projectId": "12ff1adf-5523-49df-b91b-854e2bf6bb2c",
       "projectTitle": "測試計畫1",
       "site": "新竹",
       "subSite": "南庄30林班",
@@ -37,7 +38,8 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
       ],
       "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
       "wgs84dec_x": 122.563,
-      "wgs84dec_y": 23.7
+      "wgs84dec_y": 23.7,
+      "lastUpdatedOn": "2017-02-28" // YYYY-MM-DD
     }
   ]
 }
