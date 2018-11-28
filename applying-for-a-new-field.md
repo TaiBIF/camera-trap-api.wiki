@@ -4,7 +4,7 @@
 #### update 特定欄位的寫法 WF 3, WF 4 全體適用
 如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
 **_id**： 必要篩選條件，篩選出欲更新的目標文件；
-**projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
+**projectId**：權限管控並保護資料一致性，不會真的用在資料更新上
 **\$set**： 設定文件屬性值。
 
 - endpoint
@@ -12,8 +12,8 @@
 - post data
 ```
 [{
-  "_id": "測試計畫1",
-  "projectTitle": "測試計畫1",
+  "_id": "d8064aa7-9643-44fb-bed9-1f23a690f968", // 測試計畫1 的 projectId
+  "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
   "$set": {
     "dataFieldEnabled": [ // 欄位設定 WF 3.2.1.b, WF 3.2.1.d, WF 3.2.1.e
       "sex", // 性別
@@ -41,6 +41,7 @@
     "cameraLocations": [ // 相機位置管理 WF 3.4, WF 3.5
       {
         "fullCameraLocationMd5": "這是算出來的 camera location id, md5 string of `$project/$site/$sub_site/$location`, use string `NULL` for null value",
+        "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
         "projectTitle": "測試計畫1 // 計畫名稱",
         "site": "苗栗 // 樣區",
         "subSite": "南庄鄉田美村 // 子樣區",
