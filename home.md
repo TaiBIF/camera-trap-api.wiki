@@ -23,6 +23,7 @@ use `https://api-dev.camera-trap.tw/v0.8`
   - [申請新增欄位](https://github.com/TaiBIF/camera-trap-api/wiki/applying-for-a-new-field)  WF 3.2.1.c, (WF 3.2.3, WF 3.2.4)
   - [欄位設定的可用欄位](https://github.com/TaiBIF/camera-trap-api/wiki/data-field-available) WF 3.2.1
   - [計畫成員](https://github.com/TaiBIF/camera-trap-api/wiki/project-user)
+    - [角色權限](https://github.com/TaiBIF/camera-trap-api/wiki/role-permission)
   - [相機位置編輯](https://github.com/TaiBIF/camera-trap-api/wiki/camera-localtion-array-item-editing)
   - [取得相機異常值](https://github.com/TaiBIF/camera-trap-api/wiki/location-month-abnormal)
 
