@@ -7,8 +7,8 @@ OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID �
 - post data
 ```
 {
-  "user_id": $user_id, // OrcID_XXXX-XXXX-XXXX-XXXX
-  "projectTitle": $projectTitle, // 欲加入的計畫名稱
+  "userId": $userId, // OrcID_XXXX-XXXX-XXXX-XXXX
+  "projectId": $projectId, // 欲加入的計畫名稱
   "role": $role // 角色，待建立對應表
 }
 ```
@@ -36,7 +36,7 @@ ProjectInitiator 可建立新計畫的人
 ```
 {
   "query": {
-    "project_roles.projectTitle": $projectTitle,
+    "project_roles.projectId": $projectId,
     "project_roles.roles": {"$in": ["ProjectManager", "Researcher", "ResearchAssistant", "CaseOfficer"]}
   }
 }
