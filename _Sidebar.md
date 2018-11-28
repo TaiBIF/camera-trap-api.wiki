@@ -21,7 +21,7 @@
   - WF 3.2.1 [欄位設定的可用欄位](https://github.com/TaiBIF/camera-trap-api/wiki/data-field-available)
   - [計畫成員](https://github.com/TaiBIF/camera-trap-api/wiki/project-user)
   - [相機位置編輯](https://github.com/TaiBIF/camera-trap-api/wiki/camera-localtion-array-item-editing)
-  - [相機異常值](https://github.com/TaiBIF/camera-trap-api/wiki/location-month-abnormal)
+  - [取得相機異常值](https://github.com/TaiBIF/camera-trap-api/wiki/location-month-abnormal)
 
 資料編輯 WF4
   - [資料編輯](https://github.com/TaiBIF/camera-trap-api/wiki/annotation) 
