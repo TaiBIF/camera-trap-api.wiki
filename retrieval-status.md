@@ -39,7 +39,7 @@ fullCameraLocationMd5 與 site 值為 optional, 若不給定此值，則會針�
       "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
       "wgs84dec_x": 122.563,
       "wgs84dec_y": 23.7,
-      "lastUpdatedOn": "YYYY-MM-DD"
+      "lastUpdatedOn": "2018-07-31" // YYYY-MM-DD
     }
   ]
 }
