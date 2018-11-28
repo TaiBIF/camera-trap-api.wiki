@@ -1,5 +1,5 @@
 #### 申請新增欄位 WF 3.2.1.c, (WF 3.2.3, WF 3.2.4)
-這塊先跳過
+To be implemented. See https://github.com/TaiBIF/camera-trap-api/issues/21#issue-382118024
 
 #### update 特定欄位的寫法 WF 3, WF 4 全體適用
 如果確定文件存在，只想修改其中特定欄位，例如：增加欄位、地點，則改用 bulk-update，並需要特定的 spec for access control
