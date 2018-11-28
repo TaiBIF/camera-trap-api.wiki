@@ -412,7 +412,7 @@
 ```
 {
   "query": {
-    "projectTitle": "測試計畫1",
+    "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968", // 測試計畫1的 projectId,
     "site": "苗栗",
     "fullCameraLocationMd5": {
       "$in": [fullCameraLocationMd5_1, ...]
@@ -423,6 +423,7 @@
     }
   },
   "projection": {
+    "projectId": true,
     "projectTitle": true,
     "site": true,
     "subSite": true,
@@ -558,6 +559,7 @@ Required:
       ],
       "url": "images/orig/測試計畫1/苗栗/南庄鄉田美村/HC20A/IMG_0064_1486661309.jpg",
       "url_md5": "11053ee0ec864feca68e7bf8932dd23e",
+      "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
       "projectTitle": "測試計畫1",
       "site": "苗栗",
       "subSite": "南庄鄉田美村",
@@ -580,7 +582,7 @@ Required:
 - post data
 ```
 {
-  "projectTitle": "測試計畫1", // required 計畫名稱
+  "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968", // required projectId
   "site": "苗栗", // optional 樣區名稱
   "subSite": "南庄30林班", // optional 子樣區名稱
   "fullCameraLocationMd5": null, // optional 相機位置 ID
@@ -593,6 +595,7 @@ Required:
     {
       "cameraLocationDataLock": {
         "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
+        "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
         "projectTitle": "測試計畫1",
         "locked": true,
         "locked_by": {
@@ -609,6 +612,7 @@ Required:
     {
       "cameraLocationDataLock": {
         "fullCameraLocationMd5": "8c0223d81f4958ddc3a776e0c7337e4c",
+        "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
         "projectTitle": "測試計畫1",
         "locked": true,
         "locked_by": {
@@ -625,6 +629,7 @@ Required:
     {
       "cameraLocationDataLock": {
         "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c",
+        "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
         "projectTitle": "測試計畫1",
         "locked": true,
         "locked_by": {
@@ -645,7 +650,7 @@ Required:
 
 #### 編輯模式, 鎖相機位置 WF 4.3.2
 **fullCameraLocationMd5**：相機地點 id
-**projectTitle**：計畫名稱，除了當雙保險，還用來限制本操作的權限
+**projectId**：計畫名稱，除了當雙保險，還用來限制本操作的權限
 
 後端機制會在 bulk-replace 批次更新相機位置上鎖狀態前，檢查相機位置是否已被其他人鎖定。欲鎖定的多個相機位置中，只要有一個已被他人鎖定，整個鎖定流程都會失敗
 - endpoint
@@ -655,7 +660,7 @@ Required:
 [
   {
     "fullCameraLocationMd5": "4d3d38693056909db46c564531a63e8c", // 相機位置 id
-    "projectTitle": "測試計畫1", // 計畫名稱
+    "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968", // 計畫名稱
     "locked": false, // 上鎖 true / 解鎖 false
   },
   {
@@ -678,7 +683,7 @@ Required:
 [
   {
     "_id": "11053ee0ec864feca68e7bf8932dd23e", // annotation 中的 _id 或 url_md5 (兩個值相同)
-    "projectTitle": "測試計畫1", // annotation 中的 projectTitle
+    "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968", // annotation 中的 projectId
     "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17", // annotation 中的 fullCameraLocationMd5
     "$set": {
       "tokens.0.data.2.value": "Adult", // 設定annotation下的第1個token的第3項資料值
@@ -696,7 +701,7 @@ Required:
 [
   {
     "_id": "11053ee0ec864feca68e7bf8932dd23e",
-    "projectTitle": "測試計畫1",
+    "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
     "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
     "$push": {
       "tokens": {
@@ -747,7 +752,7 @@ Required:
 - post data
 ```
 {
-  "projectTitle": "測試計畫1"
+  "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968" // 測試計畫1的projectId
 }
 ```
 
@@ -836,7 +841,7 @@ Required:
 #### 整份文件更新 (可以先不管這邊)
 bulk-update 方法需要特定的 spec for access control
 **_id**： update 的對象
-**projectTitle**：權限管控並保護資料一致性，不會真的用在資料更新上
+**projectId**：權限管控並保護資料一致性，不會真的用在資料更新上
 **fullCameraLocationMd5**：同 project
 **\$set**：裡面若有設定 project 與 fullCameraLocationMd5，後端會為了維護一致性將之清除
 - endpoint
@@ -845,7 +850,7 @@ bulk-update 方法需要特定的 spec for access control
 ```
 [{
   "_id": $url_md5,
-  "projectTitle": $projectTitle,
+  "projectId": $projectId,
   "fullCameraLocationMd5": $fullCameraLocationMd5,
   "$set": {
     "tokens": [
