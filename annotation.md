@@ -380,6 +380,28 @@
   ]
 }
 ```
+##### 提供相機錯誤數量
+- method GET
+- endpoint `/project/{id}/multimedia-annotation-error-cameras?site=&subSite=`
+- response
+```
+{
+  "results": [
+    {
+      "site": "苗栗",
+      "subSite": "南庄鄉田美村",
+      "cameraLocation": "HC20B",
+      "errorCount": 255
+    },
+    {
+      "site": "苗栗",
+      "subSite": "南庄鄉田美村",
+      "cameraLocation": "HC20A",
+      "errorCount": 480
+    }
+  ]
+}
+```
 
 #### 資料篩選 WF 4.2
 ***fullCameraLocationMd5*** optional, 拿掉此值會得到所有相機位置資料
