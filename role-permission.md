@@ -7,7 +7,7 @@ Researcher 研究人員（初始權限等同計畫管理員）
 ResearchAssistant 研究助理
 CaseOfficer 林管處承辦人
 
-// 機能型角色 (不允許在 3.6.1.1 加入，不在選單中列出)
+// 機能型角色 (不允許在 3.6.1.1 加入，不在選單中列出) 兩者初始權限相同
 SysAdmin 系統管理員
 ProjectInitiator 可建立新計畫的人
 ```
