@@ -15,4 +15,4 @@
 #### 使用者回報上傳截圖 WF 12.2, WF 12.3
 - Bucket: `camera-trap`
 - key: `user_report_images/${回報類型}_${YYYYMMDD_HHIISS}_XX.jpg`
-- 例如: `問題回報_20181128_204405_01.jpg`
+- 例如: `report_image_20181128_204405_01.jpg`
