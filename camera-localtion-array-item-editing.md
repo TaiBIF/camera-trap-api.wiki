@@ -5,8 +5,8 @@
 
 ```
 [{
-  "_id": "測試計畫1",
-  "projectTitle": "測試計畫1",
+  "_id": "d8064aa7-9643-44fb-bed9-1f23a690f968", // 測試計畫1 的 projectId
+  "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968", // for access control
   "$set": {
     "cameraLocations.2": {
       "fullCameraLocationMd5": "md5 string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
@@ -37,8 +37,8 @@
 ##### 編輯特定 item 的特定欄位值：
 ```
 [{
-  "_id": "測試計畫1",
-  "projectTitle": "測試計畫1",
+  "_id": "d8064aa7-9643-44fb-bed9-1f23a690f968", // 測試計畫1 的 projectId
+  "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968", // for access control
   "$set": {
     "cameraLocations.2.wgs84dec_x": 122.56, // 原本是 122
     "cameraLocations.2.elevation": 78 // 原本是 56
