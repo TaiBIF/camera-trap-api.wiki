@@ -33,6 +33,7 @@ use `https://api-dev.camera-trap.tw/v0.8`
 
 檔案上傳 WF5
   - [檔案上傳](https://github.com/TaiBIF/camera-trap-api/wiki/file-upload) WF 5.3
+    - [Folder structure](https://github.com/TaiBIF/camera-trap-api/wiki/aws-folder-structure)
 
 [聯絡我們](https://github.com/TaiBIF/camera-trap-api/wiki/contact-us)
 
