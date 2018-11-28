@@ -1,4 +1,4 @@
-#### 相機異常值
+#### 取得相機異常值
 - endpoint
 `/project/location-month-abnormal`
 - post data
