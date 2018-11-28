@@ -13,3 +13,6 @@
 ```
 - response
 `default db response`
+
+**20181128** reportContentType 改為 array (介面設計為多選)
+
