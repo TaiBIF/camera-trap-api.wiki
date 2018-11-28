@@ -1,5 +1,7 @@
 ## [檔案上傳](#file-upload) WF 5.3
 
+#### [Folder structure](https://github.com/TaiBIF/camera-trap-api/wiki/aws-folder-structure)
+
 ### 必要資訊：
 - fullCameraLocationMd5
 檔案上傳時，會需要替每個待上傳的檔案設定 site、subSite、cameraLocation等資訊，加上 projectTitle，即可產生 fullCameraLocationMd5
