@@ -6,7 +6,7 @@
 - post data
 ```
 {
-  "projectTitle": "$projectTitle" // 計畫名稱，例如：測試計畫1
+  "projectId": "$projectId" // 計畫名稱，例如：測試計畫1
 }
 ```
 
