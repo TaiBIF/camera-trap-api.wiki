@@ -23,7 +23,10 @@
       "_id": "11053ee0ec864feca68e7bf8932dd23e",
       "revisions": [
         {
-          "modifiedBy": "OrcID_0000-0002-7446-3249",
+          "modifiedBy": {
+            "_id": "OrcID_0000-0002-7446-3249",
+            "name": "Thomas Yu"
+          },
           "created": 1542014474.531,
           "tokens": [
             { // 可直接用於 restore 的資料單元
