@@ -32,6 +32,9 @@
 
 [聯絡我們](https://github.com/TaiBIF/camera-trap-api/wiki/contact-us)
 
+資料匯出 WF8
+  - [資料匯出](https://github.com/TaiBIF/camera-trap-api/wiki/) WF 8.1
+
 通知 WF 11
   - [通知](https://github.com/TaiBIF/camera-trap-api/wiki/notification) WF 11.1, WF 11.2
 
