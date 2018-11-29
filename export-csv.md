@@ -1,7 +1,7 @@
 ## 資料匯出 WF 8
 
-#### 版本紀錄 WF 4.1.3.4, WF 4.16
-目前設計是針對檔案，由於每個檔案可能有 1~N 個 tokens，故每個 revisions 也可能有  1~N 個 tokens。
+#### 資料匯出 WF 8.1
+讓使用者按下連結後即可下載。
 - method `GET`
 - endpoint
 `/project/{id}/multimedia-annotations.csv?site=&subSite=`
