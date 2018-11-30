@@ -34,6 +34,7 @@ MP4/AVI：`upload/$sessid/video/`
       status: SUCCESS|FAILED|WAITING|CANCELLED
     },
     $setOnInsert: {
+      upload_session_id: $sessid,
       fullCameraLocationMd5: $fullCameraLocationMd5,
       projectId: $projectId,
       projectTitle: $projectTitle,
