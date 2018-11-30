@@ -4,8 +4,8 @@
 
 ### 必要資訊：
 - fullCameraLocationMd5
-檔案上傳時，會需要替每個待上傳的檔案設定 site、subSite、cameraLocation等資訊，加上 projectTitle，即可產生 fullCameraLocationMd5
-md5(projectTitle/site/subSite/cameraLocation)，計畫設定上若不需要填寫 subSite，補上字串的 'NULL'
+檔案上傳時，會需要替每個待上傳的檔案設定 site、subSite、cameraLocation等資訊，加上 projectId，即可產生 fullCameraLocationMd5
+md5(projectId/site/subSite/cameraLocation)，計畫設定上若不需要填寫 subSite，補上字串的 'NULL'
 - upload session id
 替每個檔案產生一個 uuid v4 的 upload session id ($sessid)
 
@@ -29,12 +29,13 @@ MP4/AVI：`upload/$sessid/video/`
 [
   {
     _id: $sessid,
-    projectTitle: projectTitle,
+    projectId: projectId,
     $set: {
       status: SUCCESS|FAILED|WAITING|CANCELLED
     },
     $setOnInsert: {
       fullCameraLocationMd5: $fullCameraLocationMd5,
+      projectId: $projectId,
       projectTitle: $projectTitle,
       site: $site,
       subSite: $subSite,
@@ -50,7 +51,7 @@ MP4/AVI：`upload/$sessid/video/`
 `default db response`
 
 ### 設定上傳參數與 tags
-於前端上傳檔案至 AWS S3 時，加入 projectTitle, site, subSite, cameraLocation, user_id 等 tags；如果 subSite 是空值，請填入字串的 'NULL'
+於前端上傳檔案至 AWS S3 時，加入 projectId, projectTitle, site, subSite, cameraLocation, userId 等 tags；如果 subSite 是空值，請填入字串的 'NULL'
 ```
 let bucket = 'camera-trap';
 let key = $PATH_PREFIX + file.name;
@@ -58,7 +59,8 @@ let key = $PATH_PREFIX + file.name;
 let uploader = new AWS.S3.ManagedUpload({
   params: {Bucket: bucket, Key: key, Body: file},
   tags: [
-    {Key: "projectTitle", Value: $project},
+    {Key: "projectId", Value: $projectId},
+    {Key: "projectTitle", Value: $projectTitle},
     {Key: "site", Value: $site},
     {Key: "subSite", Value: $subSite},
     {Key: "cameraLocation", Value: $cameraLocation},
@@ -114,6 +116,7 @@ uploader.on('httpUploadProgress', function(progress) {
     {
       "_id": "test_upload_session_02",
       "upload_session_id": "test_upload_session_02",
+      "projectId": $projectId,
       "projectTitle": "測試計畫1",
       "fullCameraLocationMd5": "263d239eb09fa3b607f4846e67b91ba3",
       "status": "ERROR",
