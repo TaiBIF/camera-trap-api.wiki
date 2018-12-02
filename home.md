@@ -44,5 +44,8 @@ use `https://api-dev.camera-trap.tw/v0.8`
 資料匯出 WF8
   - [資料匯出](https://github.com/TaiBIF/camera-trap-api/wiki/export-csv) WF 8.1
 
+範本下載 WF9
+  - [範本下載](https://github.com/TaiBIF/camera-trap-api/wiki/example-csv) WF 9.1
+
 [通知](https://github.com/TaiBIF/camera-trap-api/wiki/notification) WF 11.1, WF 11.2
 
