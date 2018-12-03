@@ -10,6 +10,7 @@
   "$set": {
     "cameraLocations.2": {
       "fullCameraLocationMd5": "md5 string of `$project/$site/$sub_site/$location`, use `NULL` for null value",
+      "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
       "projectTitle": "測試計畫1",
       "site": "苗栗",
       "subSite": "南庄鄉田美村",
