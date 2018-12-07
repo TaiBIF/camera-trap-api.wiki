@@ -38,6 +38,7 @@ use `https://api-dev.camera-trap.tw/v0.8`
 [聯絡我們](https://github.com/TaiBIF/camera-trap-api/wiki/contact-us)
 
 資料篩選 WF 7
+- [資料篩選與下載](https://github.com/TaiBIF/camera-trap-api/wiki/%E8%B3%87%E6%96%99%E7%AF%A9%E9%81%B8%E5%8F%8A%E4%B8%8B%E8%BC%89-WF-7.1-~-WF-7.3) WF 7.1, WF 7.2, WF 7.3
 - [有效照片與目擊事件](https://github.com/TaiBIF/camera-trap-api/wiki/%E6%9C%89%E6%95%88%E7%85%A7%E7%89%87%E8%88%87%E7%9B%AE%E6%93%8A%E4%BA%8B%E4%BB%B6) WF 7.4
 - [初測延遲](https://github.com/TaiBIF/camera-trap-api/wiki/%E5%88%9D%E6%B8%AC%E5%BB%B6%E9%81%B2) WF 7.5
 
