@@ -8,7 +8,7 @@ OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID �
 ## 新增 user 角色到專案
 ### POST /project/:projectId/user/add/:userId
 ```json
-{ "roles": [] }
+{ "role": $role }
 ```
 
 ## 移除 user 出專案
@@ -23,7 +23,7 @@ OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID �
 {
   "query": {
     "project_roles.projectId": $projectId,
-    "project_roles.roles": {"$in": ["ProjectManager", "Researcher", "ResearchAssistant", "CaseOfficer"]}
+    "project_roles.role": {"$in": ["ProjectManager", "Researcher", "ResearchAssistant", "CaseOfficer"]}
   }
 }
 ```
@@ -31,4 +31,7 @@ OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID �
 `{"ret": [ $ctp-user ]}`
 
 #### 刪除計畫成員 WF 3.6.1.2.d
-暫時略過刪除，API 開發中
+- endpoint
+`/:projectId/user/remove/:userId`
+- post
+no data needed
