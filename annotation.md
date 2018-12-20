@@ -699,51 +699,8 @@ Required:
   ...
 ]
 ```
-複製一列並貼上 by 增加一組 tokens, WF 4.10.2, WF 4.10.3
-```
-[
-  {
-    "_id": "11053ee0ec864feca68e7bf8932dd23e",
-    "projectId": "d8064aa7-9643-44fb-bed9-1f23a690f968",
-    "fullCameraLocationMd5": "e6d9c06937a24d9db8ac9a431b89aa17",
-    "$push": {
-      "tokens": {
-        "data": [
-          {
-            "key": "species",
-            "label": "物種",
-            "value": // 複製過來的值,
-          },
-          {
-            // 其他複製過來的 data
-          },
-          ...
-        ],
-        "token_id": uuid(),
-        "species_shortcut": "...", // data.key == species 的 data.value
-        "bbox": {
-          "full_scope": true,
-          "original_point": "topleft"
-        },
-        "meta": {
-          "virtual_individual_id": uuid(),
-          "virtual_part_id": uuid()
-        }
-        "description_level": "individual",
-        "token_error_flag": true // 複製過來的值,
-        "video_paused_at": null
-      }
-    }
-  },
-  {
-    // 針對更多的 annotations ...
-  },
-  ...
-]
-```
-
-- response
-`default db response`
+#### 複製一列並貼上 by 增加一組 tokens, WF 4.10.2, WF 4.10.3
+- 參考 https://github.com/TaiBIF/camera-trap-api/issues/68
 
 ### 編輯模式 操作相關
 #### 下拉物種清單（與其他有固定選項的欄位） WF 4.5, WF 4.9
