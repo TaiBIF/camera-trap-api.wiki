@@ -699,10 +699,10 @@ Required:
   ...
 ]
 ```
-#### 複製一列並貼上 by 增加一組 tokens, WF 4.10.2, WF 4.10.3
-- 參考 https://github.com/TaiBIF/camera-trap-api/issues/68
 
 ### 編輯模式 操作相關
+#### 編輯模式, 複製一列並貼上 by 增加一組 tokens, WF 4.10.2, WF 4.10.3
+- 參考 https://github.com/TaiBIF/camera-trap-api/issues/68
 #### 下拉物種清單（與其他有固定選項的欄位） WF 4.5, WF 4.9
 #### 取得特定計畫要顯示的所有欄位 WF 4.1.3
 含必要欄位 (species)、已啟用的自訂欄位 (dataFieldEnabled) 與欄位允許內容資訊
