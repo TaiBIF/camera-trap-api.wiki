@@ -11,6 +11,10 @@
 - 404 找不到，網址錯誤或資源不存在。
 - 500 後端發生錯誤。
 
+**Time Format**  
+資料傳輸一律使用 ISO 8601 UTC 時區 `2019-01-01T00:00:00.000Z`。  
+僅 CSV 匯出、匯入時使用設定檔的預設時區 GMT+8。
+
 ## GET /config
 Get system config.
 ### auth
@@ -35,14 +39,14 @@ Anonymous can access.
 ## GET /me
 Get my profile.
 ### auth
-user.permission in ['administrator', 'general-account']
+The user's permission should be 'administrator' or 'general-account'.
 ### response
 | Field  | Type   | Note |
 | ------ | ------ | ---- |
 |id|string|
 |name|string|
 |email|string|
-|permission|string|enum: "administrator", "general-account"
+|permission|string|enum: administrator, general-account
 #### example
 ```json
 {
@@ -56,7 +60,7 @@ user.permission in ['administrator', 'general-account']
 ## PUT /me
 Update my profile.
 ### auth
-user.permission in ['administrator', 'general-account']
+The user's permission should be 'administrator' or 'general-account'.
 ### payload
 | Field  | Type   | Required | Note |
 | ------ | ------ | -------- | ---- |
@@ -75,7 +79,7 @@ user.permission in ['administrator', 'general-account']
 |id|string|
 |name|string|
 |email|string|
-|permission|string|enum: "administrator", "general-account"
+|permission|string|enum: administrator, general-account
 #### example
 ```json
 {
@@ -89,11 +93,223 @@ user.permission in ['administrator', 'general-account']
 ## POST /logout
 Logout.
 ### auth
-user.permission in ['administrator', 'general-account']
+The user's permission should be 'administrator' or 'general-account'.
 ### response
 | Field  | Type   | Note |
 | ------ | ------ | ---- |
 #### example
 ```json
 {}
+```
+
+## GET /projects
+取得計畫列表。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined.
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|index|Number| |0
+|size|Number| |24
+|sort|string| |oldestAnnotationTime|enum: oldestAnnotationTime, latestAnnotationTime, funder, title
+
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|title|string|計畫名稱
+|shortTitle|string|計畫簡稱
+|funder|string|委辦單位
+|code|string|計畫編號
+|principalInvestigator|string|計畫主持人
+|startTime|Date|計畫時間（開始）
+|endTime|Date|計畫時間（結束）
+|areas|Array&lt;string&gt;|計畫地區<br/>enum: taipei-city, new-taipei-city, taoyuan-city, taichung-city, tainan-city, kaohsiung-city, keelung-city, hsinchu-city, chiayi-city, hsinchu-county, miaoli-county, changhua-county, nantou-county, yunlin-county, chiayi-county, pingtung-county, yilan-county, hualien-county, taitung-county, penghu-county, kinmen-county, lienchiang-county
+|description|string|計畫摘要
+|note|string|備註
+|coverImageFilename|string|計畫封面圖片檔名
+|coverImageUrl|string|計畫封面圖片網址
+|publishTime|Date|公開日期
+|interpretiveDataLicense|string|詮釋資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
+|identificationInformationLicense|string|鑑定資訊 創用CC授權許可<br/>enum: by (姓名標示)
+|videoMaterialLicense|string|影像資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
+|members|Array&lt;{user: {UserModel}, role: {string}}&gt;|計畫成員<br/>role: manager (計畫管理員), researcher (計畫研究員), executor (計畫執行者)
+|dataFields|Array&lt;{DataFieldModel}&gt;|資料欄位
+|dailyTestTime|string|每日測試照片拍攝時間。<br/>null 或空字串代表關閉此功能。<br/>此欄位僅儲存字串，測試時尋找 csv 中時間欄位為此字串結尾且物種為測試。
+|latestAnnotationTime|Date|資料最後更新時間
+|oldestAnnotationTime|Date|資料起始年份
+#### example
+```json
+{
+  "index": 0,
+  "size": 24,
+  "total": 1,
+  "items": [
+    {
+      "id": "5c99e565fa899867c32377cf",
+      "title": "計畫名稱",
+      "shortTitle": "計畫簡稱",
+      "funder": "委辦單位",
+      "code": "計畫編號",
+      "principalInvestigator": "計畫主持人",
+      "startTime": "2019-01-01T00:00:00.000Z",
+      "endTime": "2029-01-01T00:00:00.000Z",
+      "areas": [
+        "taipei-city"
+      ],
+      "description": "計畫摘要",
+      "note": "備註",
+      "coverImageFilename": "5c9a29c8ff9af27326e157e6.jpg",
+      "coverImageUrl": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9a2ae4534c9d75fec39985.jpg",
+      "publishTime": "2029-01-01T00:00:00.000Z",
+      "interpretiveDataLicense": "cc0",
+      "identificationInformationLicense": "by",
+      "videoMaterialLicense": "by",
+      "members": [
+        {
+          "user": {
+            "id": "5c949bbbe5d5377f98c81ab0",
+            "name": "測試",
+            "email": "email@example.com",
+            "permission": "general-account"
+          },
+          "role": "manager"
+        }
+      ],
+      "dataFields": [
+        {
+          "id": "5c99bece337ea758248ffd5b",
+          "systemCode": "study-area",
+          "title": {
+            "zh-TW": "樣區"
+          },
+          "widgetType": "select",
+          "description": {
+            "zh-TW": "樣區-子樣區"
+          },
+          "options": [
+          ]
+        }
+      ],
+      "dailyTestTime": "13:00:00",
+      "latestAnnotationTime": "2019-01-01T00:00:00.000Z",
+      "oldestAnnotationTime": "2019-01-01T00:00:00.000Z"
+    }
+  ]
+}
+```
+
+## GET /projects/:projectId/species
+取得計畫的物種列表。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined.
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|index|Number| |0
+|size|Number| |100
+|sort|string| |index|enum: index
+
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|title|Object|物種名稱
+|index|Number|排序 (由小到大)
+|code|string|提示定義<br/>enum: empty-shot (空拍), test (測試), people (人)
+#### example
+```json
+{
+  "index": 0,
+  "size": 100,
+  "total": 4,
+  "items": [
+    {
+      "id": "5c99e565fa899867c32377d0",
+      "title": {
+        "zh-TW": "空拍"
+      },
+      "index": 0,
+      "code": "empty-shot"
+    },
+    {
+      "id": "5c99e565fa899867c32377d1",
+      "title": {
+        "zh-TW": "測試"
+      },
+      "index": 1,
+      "code": "test"
+    },
+    {
+      "id": "5c99e565fa899867c32377d2",
+      "title": {
+        "zh-TW": "人"
+      },
+      "index": 2,
+      "code": "people"
+    },
+    {
+      "id": "5c99e9f772033c68e65592fb",
+      "title": {
+        "zh-TW": "test"
+      },
+      "index": 3
+    }
+  ]
+}
+```
+
+## POST /projects/:projectId/species
+新增計畫的物種。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|title|Object|required|物種名稱
+|index|Number| |排序 (由小到大)
+#### example
+```json
+{
+  "title": {
+    "zh-TW": "山羌"
+  },
+  "index": 2
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|title|Object|物種名稱
+|index|Number|排序 (由小到大)
+#### example
+```json
+{
+  "id": "5c949bbbe5d5377f98c81ab0",
+  "title": {
+    "zh-TW": "山羌"
+  },
+  "index": 2
+}
 ```
