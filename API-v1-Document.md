@@ -133,7 +133,7 @@ The general-account gets the project who joined.
 |principalInvestigator|string|計畫主持人
 |startTime|Date|計畫時間（開始）
 |endTime|Date|計畫時間（結束）
-|areas|Array&lt;string&gt;|計畫地區<br/>enum: taipei-city, new-taipei-city, taoyuan-city, taichung-city, tainan-city, kaohsiung-city, keelung-city, hsinchu-city, chiayi-city, hsinchu-county, miaoli-county, changhua-county, nantou-county, yunlin-county, chiayi-county, pingtung-county, yilan-county, hualien-county, taitung-county, penghu-county, kinmen-county, lienchiang-county
+|areas|Array&lt;string&gt;|計畫地區<br/>ProjectAreaModel
 |description|string|計畫摘要
 |note|string|備註
 |coverImageFilename|string|計畫封面圖片檔名
@@ -164,7 +164,7 @@ The general-account gets the project who joined.
       "startTime": "2019-01-01T00:00:00.000Z",
       "endTime": "2029-01-01T00:00:00.000Z",
       "areas": [
-        "taipei-city"
+        "5c9af16a4ee1b606477f9236"
       ],
       "description": "計畫摘要",
       "note": "備註",
