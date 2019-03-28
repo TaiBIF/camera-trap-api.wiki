@@ -36,6 +36,9 @@ Anonymous can access.
 }
 ```
 
+## GET /system-notifications
+取得系統公告。
+
 ## GET /me
 Get my profile.
 ### auth
@@ -89,6 +92,12 @@ The user's permission should be 'administrator' or 'general-account'.
   "permission": "general-account"
 }
 ```
+
+## GET /me/notifications
+取得該帳號收到的通知。
+
+## GET /me/upload-sessions
+取得上傳紀錄。
 
 ## POST /logout
 Logout.
@@ -390,8 +399,13 @@ The user's permission should be 'administrator' or 'general-account'.
   "latestAnnotationTime": "2019-01-01T00:00:00.000Z",
   "oldestAnnotationTime": "2019-01-01T00:00:00.000Z"
 }
-
 ```
+
+## GET /projects/:projectId
+取得計畫詳細資訊。
+
+## PUT /projects/:projectId
+更新計畫。
 
 ## GET /projects/:projectId/species
 取得計畫的物種列表。
@@ -549,6 +563,39 @@ The general-account gets the project who joined and who is a project manager.
 ```json
 {}
 ```
+
+## POST /projects/:projectId/members
+新增計畫成員。
+
+## DELETE /projects/:projectId/members/:memberId
+刪除計畫成員。
+
+## POST /projects/:projectId/study-areas
+新增樣區。
+
+## POST /projects/:projectId/study-areas/:studyAreaId/camera-locations
+新增相機位置。
+
+## PUT /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId
+更新相機位置。
+
+## DELETE /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId
+刪除相機位置。
+
+## GET /projects/:projectId/annotations
+取得計畫的標註資料。
+
+## PUT /projects/:projectId/annotations/:annotationId
+更新標註資料。
+
+## GET /data-fields
+取得可用的欄位列表。
+
+## POST /data-fields
+申請新欄位。
+
+## GET /data-fields/:dataFieldId
+取得欄位詳細資料。
 
 ## POST /files
 上傳檔案。
