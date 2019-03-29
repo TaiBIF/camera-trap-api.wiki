@@ -638,7 +638,40 @@ The general-account gets the project who joined and who is a project manager.
 刪除計畫成員。
 
 ## GET /projects/:projectId/study-areas
-取得專案的所有樣區。
+取得專案啟用的所有樣區。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|title|Object|樣區名稱
+|children|Array&lt;StudyAreaModel&gt;|子樣區
+#### example
+```json
+[
+  {
+    "id": "5c9d9428e7462d3d989cb69b",
+    "title": {
+      "zh-TW": "台北"
+    },
+    "children": [
+      {
+        "id": "5c9d9456e7462d3d989cb69c",
+        "title": {
+          "zh-TW": "內湖站"
+        }
+      },
+      {
+        "id": "5c9d95acea5c9b4036d97c88",
+        "title": {
+          "zh-TW": "大安站"
+        }
+      }
+    ]
+  }
+]
+```
 
 ## POST /projects/:projectId/study-areas
 新增樣區。
