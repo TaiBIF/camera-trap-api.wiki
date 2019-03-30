@@ -36,6 +36,7 @@
 + [DELETE /projects/:projectId/members/:userId](#delete-projectsprojectidmembersuserid)
 + [GET /projects/:projectId/study-areas](#get-projectsprojectidstudy-areas)
 + [POST /projects/:projectId/study-areas](#post-projectsprojectidstudy-areas)
++ [GET /projects/:projectId/study-areas/:studyAreaId/camera-locations](#get-projectsprojectidstudy-areasstudyareaidcamera-locations)
 + [POST /projects/:projectId/study-areas/:studyAreaId/camera-locations](#post-projectsprojectidstudy-areasstudyareaidcamera-locations)
 + [PUT /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId](#put-projectsprojectidstudy-areasstudyareaidcamera-locationscameralocationid)
 + [DELETE /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId](#delete-projectsprojectidstudy-areasstudyareaidcamera-locationscameralocationid)
@@ -738,6 +739,9 @@ The general-account gets the project who joined and who is a project manager.
   }
 }
 ```
+
+## GET /projects/:projectId/study-areas/:studyAreaId/camera-locations
+取得樣區底下的相機位置。
 
 ## POST /projects/:projectId/study-areas/:studyAreaId/camera-locations
 新增相機位置。
