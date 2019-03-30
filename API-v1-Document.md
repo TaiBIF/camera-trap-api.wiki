@@ -15,6 +15,10 @@
 資料傳輸一律使用 ISO 8601 UTC 時區 `2019-01-01T00:00:00.000Z`。  
 僅 CSV 匯出、匯入時使用設定檔的預設時區 GMT+8。
 
+# Location
+經緯度使用 WGS84，需要呈現 TWD97 時在前端轉換。
+請尋找類似的程式：https://github.com/yichunsung/trans97.js
+
 # APIs
 + [GET /config](#get-config)
 + [GET /system-notifications](#get-system-notifications)
@@ -742,9 +746,113 @@ The general-account gets the project who joined and who is a project manager.
 
 ## GET /projects/:projectId/study-areas/:studyAreaId/camera-locations
 取得樣區底下的相機位置。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined.
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|index|Number| |0
+|size|Number| |100
+|sort|string| |name|enum: name
+
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|name|Object|相機位置名稱
+|settingTime|Date|架設日期
+|latitude|Number|緯度 (WGS84)
+|longitude|Number|經度 (WGS84)
+|altitude|Number|海拔（公尺）
+|vegetation|string|植被
+|landCover|string|土地覆蓋類型
+#### example
+```json
+{
+  "index": 0,
+  "size": 100,
+  "total": 2,
+  "items": [
+    {
+      "id": "5c9f268cd8605e99862339ff",
+      "name": "pT03B",
+      "latitude": 25.014051,
+      "longitude": 121.462417
+    },
+    {
+      "id": "5c9f28070d9cee99f8a11a12",
+      "name": "PT02A",
+      "settingTime": "2019-01-01T00:00:00.000Z",
+      "latitude": 58.28,
+      "longitude": 121.462417,
+      "altitude": 100,
+      "vegetation": "植被",
+      "landCover": "土地覆蓋類型"
+    }
+  ]
+}
+```
 
 ## POST /projects/:projectId/study-areas/:studyAreaId/camera-locations
 新增相機位置。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|name|string|required|相機位置名稱
+|settingTime|Date| |架設日期
+|latitude|Number|required|緯度 (WGS84)
+|longitude|Number|required|經度 (WGS84)
+|altitude|Number| |海拔（公尺）
+|vegetation|string| |植被
+|landCover|string| |土地覆蓋類型
+#### example
+```json
+{
+  "name": "PT02A",
+  "settingTime": "2019-01-01T00:00:00.000Z",
+  "latitude": 58.28,
+  "longitude": 121.462417,
+  "altitude": 100,
+  "vegetation": "植被",
+  "landCover": "土地覆蓋類型"
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|name|Object|相機位置名稱
+|settingTime|Date|架設日期
+|latitude|Number|緯度 (WGS84)
+|longitude|Number|經度 (WGS84)
+|altitude|Number|海拔（公尺）
+|vegetation|string|植被
+|landCover|string|土地覆蓋類型
+#### example
+```json
+{
+  "id": "5c9f28070d9cee99f8a11a12",
+  "name": "PT02A",
+  "settingTime": "2019-01-01T00:00:00.000Z",
+  "latitude": 58.28,
+  "longitude": 121.462417,
+  "altitude": 100,
+  "vegetation": "植被"
+}
+```
 
 ## PUT /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId
 更新相機位置。
