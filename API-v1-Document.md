@@ -16,7 +16,7 @@
 僅 CSV 匯出、匯入時使用設定檔的預設時區 GMT+8。
 
 # Location
-經緯度使用 WGS84，需要呈現 TWD97 時在前端轉換。
+經緯度使用 WGS84，需要呈現 TWD97 時在前端轉換。  
 請尋找類似的程式：https://github.com/yichunsung/trans97.js
 
 # APIs
