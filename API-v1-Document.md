@@ -1,9 +1,9 @@
-**Base URI**
+# Base URI
 ```
 /api/v1
 ```
 
-**Status Code**
+# Status Code
 - 200 成功。
 - 400 表單驗證失敗，前端必須在發送前驗證使用者的輸入，後端返回訊息僅供開發使用。
 - 401 未登入，前端可顯示需登入提示或直接轉跳到 oauthUrl 進行登入。
@@ -11,9 +11,40 @@
 - 404 找不到，網址錯誤或資源不存在。
 - 500 後端發生錯誤。
 
-**Time Format**  
+# Time Format
 資料傳輸一律使用 ISO 8601 UTC 時區 `2019-01-01T00:00:00.000Z`。  
 僅 CSV 匯出、匯入時使用設定檔的預設時區 GMT+8。
+
+# APIs
++ [GET /config](#get-config)
++ [GET /system-notifications](#get-system-notifications)
++ [GET /me](#get-me)
++ [PUT /me](#put-me)
++ [GET /me/notifications](#get-menotifications)
++ [GET /me/upload-sessions](#get-meupload-sessions)
++ [POST /logout](#post-logout)
++ [GET /project-areas](#get-project-areas)
++ [GET /projects](#get-projects)
++ [POST /projects](#post-projects)
++ [GET /projects/:projectId](#get-projectsprojectid)
++ [PUT /projects/:projectId](#put-projectsprojectid)
++ [GET /projects/:projectId/species](#get-projectsprojectidspecies)
++ [POST /projects/:projectId/species](#post-projectsprojectidspecies)
++ [PUT /projects/:projectId/species/:speciesId](#put-projectsprojectidspeciesspeciesid)
++ [DELETE /projects/:projectId/species/:speciesId](#delete-projectsprojectidspeciesspeciesid)
++ [POST /projects/:projectId/members](#post-projectsprojectidmembers)
++ [DELETE /projects/:projectId/members/:userId](#delete-projectsprojectidmembersuserid)
++ [GET /projects/:projectId/study-areas](#get-projectsprojectidstudy-areas)
++ [POST /projects/:projectId/study-areas](#post-projectsprojectidstudy-areas)
++ [POST /projects/:projectId/study-areas/:studyAreaId/camera-locations](#post-projectsprojectidstudy-areasstudyareaidcamera-locations)
++ [PUT /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId](#put-projectsprojectidstudy-areasstudyareaidcamera-locationscameralocationid)
++ [DELETE /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId](#delete-projectsprojectidstudy-areasstudyareaidcamera-locationscameralocationid)
++ [GET /projects/:projectId/annotations](#get-projectsprojectidannotations)
++ [PUT /projects/:projectId/annotations/:annotationId](#put-projectsprojectidannotationsannotationid)
++ [GET /data-fields](#get-data-fields)
++ [POST /data-fields](#post-data-fields)
++ [GET /data-fields/:dataFieldId](#get-data-fieldsdatafieldid)
++ [POST /files](#post-files)
 
 ## GET /config
 Get system config.
@@ -634,7 +665,7 @@ The general-account gets the project who joined and who is a project manager.
 ## POST /projects/:projectId/members
 新增計畫成員。
 
-## DELETE /projects/:projectId/members/:memberId
+## DELETE /projects/:projectId/members/:userId
 刪除計畫成員。
 
 ## GET /projects/:projectId/study-areas
