@@ -768,7 +768,7 @@ The general-account gets the project who joined.
 | Field  | Type   | Note |
 | ------ | ------ | ---- |
 |id|string|
-|name|Object|相機位置名稱
+|name|string|相機位置名稱
 |settingTime|Date|架設日期
 |latitude|Number|緯度 (WGS84)
 |longitude|Number|經度 (WGS84)
@@ -834,7 +834,7 @@ The general-account gets the project who joined and who is a project manager.
 | Field  | Type   | Note |
 | ------ | ------ | ---- |
 |id|string|
-|name|Object|相機位置名稱
+|name|string|相機位置名稱
 |settingTime|Date|架設日期
 |latitude|Number|緯度 (WGS84)
 |longitude|Number|經度 (WGS84)
@@ -868,9 +868,189 @@ The general-account gets the project who joined and who is a project manager.
 
 ## GET /data-fields
 取得可用的欄位列表。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|index|Number| |0
+|size|Number| |100
+|sort|string| |name|enum: name
+|filter|string| | |enum: system, custom
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|systemCode|string|供判斷為何種系統預設欄位使用，空為客製化欄位。<br/>enum: study-area (樣區), camera-location (相機位置), file-name (檔名), time (時間), species (物種)
+|title|Object|欄位名稱
+|widgetType|string|欄位形式<br/>enum: text (輸入框), select (下拉選單), time (日期時間)
+|description|Object|輸入格式內容
+|options|Array&lt;{id: {string}, zh-TW: {string}&gt;|欄位形式為下拉選單時儲存輸入格式內容
+|note|string|備註
+#### example
+```json
+{
+  "index": 0,
+  "size": 100,
+  "total": 7,
+  "items": [
+    {
+      "id": "5c9af16a4ee1b606477f9229",
+      "systemCode": "study-area",
+      "title": {
+        "zh-TW": "樣區"
+      },
+      "widgetType": "select",
+      "description": {
+        "zh-TW": "樣區-子樣區"
+      },
+      "options": []
+    },
+    {
+      "id": "5c9af16a4ee1b606477f922a",
+      "systemCode": "camera-location",
+      "title": {
+        "zh-TW": "相機位置"
+      },
+      "widgetType": "select",
+      "description": {
+        "zh-TW": "相機位置名稱"
+      },
+      "options": []
+    },
+    {
+      "id": "5c9af16a4ee1b606477f922b",
+      "systemCode": "file-name",
+      "title": {
+        "zh-TW": "檔名"
+      },
+      "widgetType": "text",
+      "description": {
+        "zh-TW": "01234.jpg"
+      },
+      "options": []
+    },
+    {
+      "id": "5c9af16a4ee1b606477f922c",
+      "systemCode": "time",
+      "title": {
+        "zh-TW": "日期時間"
+      },
+      "widgetType": "time",
+      "description": {
+        "zh-TW": "YY/MM/DD hh:mm"
+      },
+      "options": []
+    },
+    {
+      "id": "5c9af16a4ee1b606477f922d",
+      "systemCode": "species",
+      "title": {
+        "zh-TW": "物種"
+      },
+      "widgetType": "select",
+      "description": {
+        "zh-TW": ""
+      },
+      "options": []
+    },
+    {
+      "id": "5c9af16a4ee1b606477f922e",
+      "title": {
+        "zh-TW": "性別"
+      },
+      "widgetType": "select",
+      "description": {
+        "zh-TW": "公、母"
+      },
+      "options": [
+        {
+          "id": "5c9af16a4ee1b606477f9230",
+          "zh-TW": "公"
+        },
+        {
+          "id": "5c9af16a4ee1b606477f922f",
+          "zh-TW": "母"
+        }
+      ]
+    },
+    {
+      "id": "5c9af16a4ee1b606477f9235",
+      "title": {
+        "zh-TW": "備註"
+      },
+      "widgetType": "text",
+      "description": {
+        "zh-TW": ""
+      },
+      "options": []
+    }
+  ]
+}
+```
 
 ## POST /data-fields
 申請新欄位。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|title|Object|欄位名稱
+|widgetType|string|欄位形式<br/>enum: text (輸入框), select (下拉選單), time (日期時間)
+|description|Object|輸入格式內容
+|options|Array&lt;{id: {string}, zh-TW: {string}&gt;|欄位形式為下拉選單時儲存輸入格式內容
+|note|string|備註
+#### example
+```json
+{
+  "title": {
+    "zh-TW": "title"
+  },
+  "widgetType": "select",
+  "description": {
+    "zh-TW": "description"
+  },
+  "options": [
+    {"zh-TW": "xx"}
+  ]
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|title|Object|欄位名稱
+|widgetType|string|欄位形式<br/>enum: text (輸入框), select (下拉選單), time (日期時間)
+|description|Object|輸入格式內容
+|options|Array&lt;{id: {string}, zh-TW: {string}&gt;|欄位形式為下拉選單時儲存輸入格式內容
+|note|string|備註
+#### example
+```json
+{
+  "id": "5c9f31037ef1509d50d2911f",
+  "title": {
+    "zh-TW": "title"
+  },
+  "widgetType": "select",
+  "description": {
+    "zh-TW": "description"
+  },
+  "options": [
+    {
+      "id": "5c9f31037ef1509d50d29120",
+      "zh-TW": "xx"
+    }
+  ]
+}
+```
 
 ## GET /data-fields/:dataFieldId
 取得欄位詳細資料。
