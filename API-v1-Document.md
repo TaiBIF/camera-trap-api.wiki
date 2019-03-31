@@ -745,7 +745,8 @@ The general-account gets the project who joined and who is a project manager.
 ```
 
 ## GET /projects/:projectId/study-areas/:studyAreaId/camera-locations
-取得樣區底下的相機位置。
+取得樣區底下的相機位置。  
+如果指定的樣區是母樣區時會連子樣區的相機位置一起取得。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
@@ -803,7 +804,7 @@ The general-account gets the project who joined.
 ```
 
 ## POST /projects/:projectId/study-areas/:studyAreaId/camera-locations
-新增相機位置。
+在指定的樣區新增相機位置。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
@@ -854,11 +855,60 @@ The general-account gets the project who joined and who is a project manager.
 }
 ```
 
-## PUT /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId
-更新相機位置。
+## PUT /projects/:projectId/camera-locations/:cameraLocationId
+更新相機位置。（因為操作相機位置時前端有可能不知道關聯的樣區所以省略指定樣區）
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|name|string|required|相機位置名稱
+|settingTime|Date| |架設日期
+|latitude|Number|required|緯度 (WGS84)
+|longitude|Number|required|經度 (WGS84)
+|altitude|Number| |海拔（公尺）
+|vegetation|string| |植被
+|landCover|string| |土地覆蓋類型
+#### example
+```json
+{
+  "name": "PT02A",
+  "settingTime": "2019-01-01T00:00:00.000Z",
+  "latitude": 58.28,
+  "longitude": 121.462417,
+  "altitude": 100,
+  "vegetation": "植被",
+  "landCover": "土地覆蓋類型"
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|name|string|相機位置名稱
+|settingTime|Date|架設日期
+|latitude|Number|緯度 (WGS84)
+|longitude|Number|經度 (WGS84)
+|altitude|Number|海拔（公尺）
+|vegetation|string|植被
+|landCover|string|土地覆蓋類型
+#### example
+```json
+{
+  "id": "5c9f28070d9cee99f8a11a12",
+  "name": "PT02A",
+  "settingTime": "2019-01-01T00:00:00.000Z",
+  "latitude": 58.28,
+  "longitude": 121.462417,
+  "altitude": 100,
+  "vegetation": "植被"
+}
+```
 
-## DELETE /projects/:projectId/study-areas/:studyAreaId/camera-locations/:cameraLocationId
-刪除相機位置。
+## DELETE /projects/:projectId/camera-locations/:cameraLocationId
+刪除相機位置。（因為操作相機位置時前端有可能不知道關聯的樣區所以省略指定樣區）
 
 ## GET /projects/:projectId/annotations
 取得計畫的標註資料。
