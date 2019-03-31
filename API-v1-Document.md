@@ -40,12 +40,14 @@
 + [DELETE /projects/:projectId/members/:userId](#delete-projectsprojectidmembersuserid)
 + [GET /projects/:projectId/study-areas](#get-projectsprojectidstudy-areas)
 + [POST /projects/:projectId/study-areas](#post-projectsprojectidstudy-areas)
++ [GET /projects/:projectId/camera-locations](#get-projectsprojectidcamera-locations)
 + [GET /projects/:projectId/study-areas/:studyAreaId/camera-locations](#get-projectsprojectidstudy-areasstudyareaidcamera-locations)
 + [POST /projects/:projectId/study-areas/:studyAreaId/camera-locations](#post-projectsprojectidstudy-areasstudyareaidcamera-locations)
 + [PUT /projects/:projectId/camera-locations/:cameraLocationId](#put-projectsprojectidcamera-locationscameralocationid)
 + [DELETE /projects/:projectId/camera-locations/:cameraLocationId](#delete-projectsprojectidcamera-locationscameralocationid)
 + [GET /projects/:projectId/annotations](#get-projectsprojectidannotations)
 + [PUT /projects/:projectId/annotations/:annotationId](#put-projectsprojectidannotationsannotationid)
++ [GET /annotations](#get-annotations)
 + [GET /data-fields](#get-data-fields)
 + [POST /data-fields](#post-data-fields)
 + [GET /data-fields/:dataFieldId](#get-data-fieldsdatafieldid)
@@ -744,8 +746,61 @@ The general-account gets the project who joined and who is a project manager.
 }
 ```
 
+## GET /projects/:projectId/camera-locations
+檢查相機位置名稱是否已被使用。  
+同一計畫底下相機位置名稱不可重複，新增或修改相機位置前請先檢查是否有重複。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined.
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|index|Number| |0
+|size|Number| |100
+|sort|string| |name|enum: name
+|name|string| | |使用相機位置名稱搜尋
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|name|string|相機位置名稱
+|settingTime|Date|架設日期
+|latitude|Number|緯度 (WGS84)
+|longitude|Number|經度 (WGS84)
+|altitude|Number|海拔（公尺）
+|vegetation|string|植被
+|landCover|string|土地覆蓋類型
+#### example
+```json
+{
+  "index": 0,
+  "size": 100,
+  "total": 1,
+  "items": [
+    {
+      "id": "5c9f28070d9cee99f8a11a12",
+      "name": "PT02A",
+      "settingTime": "2019-01-01T00:00:00.000Z",
+      "latitude": 58.28,
+      "longitude": 121.462417,
+      "altitude": 100,
+      "vegetation": "植被",
+      "landCover": "土地覆蓋類型"
+    }
+  ]
+}
+```
+
 ## GET /projects/:projectId/study-areas/:studyAreaId/camera-locations
-取得樣區底下的相機位置。  
+取得樣區底下啟用的相機位置。  
 如果指定的樣區是母樣區時會連子樣區的相機位置一起取得。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
@@ -915,6 +970,9 @@ The general-account gets the project who joined and who is a project manager.
 
 ## PUT /projects/:projectId/annotations/:annotationId
 更新標註資料。
+
+## GET /annotations
+跨計畫搜尋標註。
 
 ## GET /data-fields
 取得可用的欄位列表。
