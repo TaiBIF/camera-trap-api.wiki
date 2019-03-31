@@ -1054,6 +1054,43 @@ The user's permission should be 'administrator' or 'general-account'.
 
 ## GET /data-fields/:dataFieldId
 取得欄位詳細資料。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|systemCode|string|供判斷為何種系統預設欄位使用，空為客製化欄位。<br/>enum: study-area (樣區), camera-location (相機位置), file-name (檔名), time (時間), species (物種)
+|state|string|狀態<br/>enum: wait-for-review (等待審核), approved (審核通過並發布), rejected (審核未通過)
+|title|Object|欄位名稱
+|widgetType|string|欄位形式<br/>enum: text (輸入框), select (下拉選單), time (日期時間)
+|description|Object|輸入格式內容
+|options|Array&lt;{id: {string}, zh-TW: {string}&gt;|欄位形式為下拉選單時儲存輸入格式內容
+|note|string|備註
+#### example
+```json
+{
+  "id": "5c9af16a4ee1b606477f922e",
+  "state": "approved",
+  "title": {
+    "zh-TW": "性別"
+  },
+  "widgetType": "select",
+  "description": {
+    "zh-TW": "公、母"
+  },
+  "options": [
+    {
+      "id": "5c9af16a4ee1b606477f9230",
+      "zh-TW": "公"
+    },
+    {
+      "id": "5c9af16a4ee1b606477f922f",
+      "zh-TW": "母"
+    }
+  ]
+}
+```
 
 ## POST /files
 上傳檔案。
