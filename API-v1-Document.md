@@ -705,6 +705,12 @@ The general-account gets the project who joined and who is a project manager.
 
 ## DELETE /projects/:projectId/members/:userId
 刪除計畫成員。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### response
+Status Code: **204**
 
 ## GET /projects/:projectId/study-areas
 取得專案啟用的所有樣區。
