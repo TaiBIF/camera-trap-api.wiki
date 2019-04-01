@@ -960,6 +960,12 @@ The general-account gets the project who joined and who is a project manager.
 
 ## DELETE /projects/:projectId/camera-locations/:cameraLocationId
 刪除相機位置。（因為操作相機位置時前端有可能不知道關聯的樣區所以省略指定樣區）
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### response
+Status Code: **204**
 
 ## GET /projects/:projectId/annotations
 取得計畫的標註資料。
