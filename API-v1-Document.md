@@ -667,6 +667,41 @@ Status Code: **204**
 
 ## POST /projects/:projectId/members
 新增計畫成員。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|user|string|required|使用者的 orcId 或 email
+|role|string|required|成員權限<br/>enum: manager (計畫管理員), researcher (計畫研究員), executor (計畫執行者)
+#### example
+```json
+{
+  "user": "name@example.com",
+  "role": "manager"
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|user|Object|UserModel
+|role|string|成員權限<br/>enum: manager (計畫管理員), researcher (計畫研究員), executor (計畫執行者)
+#### example
+```json
+[
+  {
+    "user": {
+      "id": "5c949bbbe5d5377f98c81ab0",
+      "name": "測試",
+      "email": "name@example.com",
+      "permission": "general-account"
+    },
+    "role": "manager"
+  }
+]
+```
 
 ## DELETE /projects/:projectId/members/:userId
 刪除計畫成員。
