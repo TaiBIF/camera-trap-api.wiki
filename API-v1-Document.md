@@ -5,6 +5,7 @@
 
 # Status Code
 - 200 成功。
+- 204 成功且不回覆內容，用於回覆 cross site access 的 OPTIONS request，以及 DELETE request。
 - 400 表單驗證失敗，前端必須在發送前驗證使用者的輸入，後端返回訊息僅供開發使用。
 - 401 未登入，前端可顯示需登入提示或直接轉跳到 oauthUrl 進行登入。
 - 403 已登入，但仍然沒有權限，如存取自己沒有權限的計畫，或用計畫執行者權限編輯常見物種...等。
@@ -662,12 +663,7 @@ The user's permission should be 'administrator' or 'general-account'.
 The administrator gets all projects.  
 The general-account gets the project who joined and who is a project manager.
 ### response
-| Field  | Type   | Note |
-| ------ | ------ | ---- |
-#### example
-```json
-{}
-```
+Status Code: **204**
 
 ## POST /projects/:projectId/members
 新增計畫成員。
