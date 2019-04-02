@@ -1,6 +1,6 @@
 # Base URI
 ```
-/api/v1
+http://52.192.70.91/api/v1
 ```
 
 # Status Code
