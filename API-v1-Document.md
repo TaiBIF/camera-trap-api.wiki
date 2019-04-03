@@ -239,8 +239,7 @@ The general-account gets the project who joined.
 |areas|Array&lt;string&gt;|計畫地區<br/>ProjectAreaModel
 |description|string|計畫摘要
 |note|string|備註
-|coverImageFilename|string|計畫封面圖片檔名
-|coverImageUrl|string|計畫封面圖片網址
+|coverImageFile|Object|計畫封面圖片檔案<br/>FileModel
 |publishTime|Date|公開日期
 |interpretiveDataLicense|string|詮釋資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
 |identificationInformationLicense|string|鑑定資訊 創用CC授權許可<br/>enum: by (姓名標示)
@@ -271,8 +270,14 @@ The general-account gets the project who joined.
       ],
       "description": "計畫摘要",
       "note": "備註",
-      "coverImageFilename": "5c9a29c8ff9af27326e157e6.jpg",
-      "coverImageUrl": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9a2ae4534c9d75fec39985.jpg",
+      "coverImageFile": {
+        "id": "5c9b1dfafc43be12b823b7b2",
+        "type": "project-cover-image",
+        "originalFilename": "432x324c.jpg",
+        "filename": "5c9b1dfafc43be12b823b7b2.jpg",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9b1dfafc43be12b823b7b2.jpg",
+        "size": 26172
+      },
       "publishTime": "2029-01-01T00:00:00.000Z",
       "interpretiveDataLicense": "cc0",
       "identificationInformationLicense": "by",
@@ -309,7 +314,7 @@ The user's permission should be 'administrator' or 'general-account'.
 |areas|Array&lt;string&gt;||計畫地區<br/>內容為 ProjectAreaModel 的 id
 |description|string||計畫摘要
 |note|string||備註
-|coverImageFilename|string||計畫封面圖片檔名<br/>內容為 FileModel 的 filename
+|coverImageFile|string||計畫封面圖片檔案 id<br/>內容為 FileModel 的 id
 |publishTime|Date||公開日期
 |interpretiveDataLicense|string||詮釋資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
 |identificationInformationLicense|string||鑑定資訊 創用CC授權許可<br/>enum: by (姓名標示)
@@ -329,7 +334,7 @@ The user's permission should be 'administrator' or 'general-account'.
   ],
   "description": "計畫摘要",
   "note": "備註",
-  "coverImageFilename": "5c9a29c8ff9af27326e157e6.jpg",
+  "coverImageFile": "5c9b1dfafc43be12b823b7b2",
   "publishTime": "2029-01-01T00:00:00.000Z",
   "interpretiveDataLicense": "cc0",
   "identificationInformationLicense": "by",
@@ -350,8 +355,7 @@ The user's permission should be 'administrator' or 'general-account'.
 |areas|Array&lt;ProjectAreaModel&gt;|計畫地區
 |description|string|計畫摘要
 |note|string|備註
-|coverImageFilename|string|計畫封面圖片檔名
-|coverImageUrl|string|計畫封面圖片網址
+|coverImageFile|Object|計畫封面圖片檔案<br/>FileModel
 |publishTime|Date|公開日期
 |interpretiveDataLicense|string|詮釋資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
 |identificationInformationLicense|string|鑑定資訊 創用CC授權許可<br/>enum: by (姓名標示)
@@ -383,8 +387,14 @@ The user's permission should be 'administrator' or 'general-account'.
   ],
   "description": "計畫摘要",
   "note": "備註",
-  "coverImageFilename": "5c9a29c8ff9af27326e157e6.jpg",
-  "coverImageUrl": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9a2ae4534c9d75fec39985.jpg",
+  "coverImageFile": {
+    "id": "5c9b1dfafc43be12b823b7b2",
+    "type": "project-cover-image",
+    "originalFilename": "432x324c.jpg",
+    "filename": "5c9b1dfafc43be12b823b7b2.jpg",
+    "url": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9b1dfafc43be12b823b7b2.jpg",
+    "size": 26172
+  },
   "publishTime": "2029-01-01T00:00:00.000Z",
   "interpretiveDataLicense": "cc0",
   "identificationInformationLicense": "by",
@@ -439,8 +449,7 @@ The user's permission should be 'administrator' or 'general-account'.
 |areas|Array&lt;ProjectAreaModel&gt;|計畫地區
 |description|string|計畫摘要
 |note|string|備註
-|coverImageFilename|string|計畫封面圖片檔名
-|coverImageUrl|string|計畫封面圖片網址
+|coverImageFile|Object|計畫封面圖片檔案<br/>FileModel
 |publishTime|Date|公開日期
 |interpretiveDataLicense|string|詮釋資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
 |identificationInformationLicense|string|鑑定資訊 創用CC授權許可<br/>enum: by (姓名標示)
@@ -472,8 +481,14 @@ The user's permission should be 'administrator' or 'general-account'.
   ],
   "description": "計畫摘要",
   "note": "備註",
-  "coverImageFilename": "5c9a29c8ff9af27326e157e6.jpg",
-  "coverImageUrl": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9a2ae4534c9d75fec39985.jpg",
+  "coverImageFile": {
+    "id": "5c9b1dfafc43be12b823b7b2",
+    "type": "project-cover-image",
+    "originalFilename": "432x324c.jpg",
+    "filename": "5c9b1dfafc43be12b823b7b2.jpg",
+    "url": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/project-covers/5c9b1dfafc43be12b823b7b2.jpg",
+    "size": 26172
+  },
   "publishTime": "2029-01-01T00:00:00.000Z",
   "interpretiveDataLicense": "cc0",
   "identificationInformationLicense": "by",
