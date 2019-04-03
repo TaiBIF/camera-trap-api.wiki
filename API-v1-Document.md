@@ -143,12 +143,7 @@ Logout.
 ### auth
 The user's permission should be 'administrator' or 'general-account'.
 ### response
-| Field  | Type   | Note |
-| ------ | ------ | ---- |
-#### example
-```json
-{}
-```
+Status Code: **204**
 
 ## GET /project-areas
 取得計畫地區列表。
