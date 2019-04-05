@@ -544,7 +544,7 @@ The general-account gets the project who joined and who is a project manager.
 |interpretiveDataLicense|string||詮釋資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
 |identificationInformationLicense|string||鑑定資訊 創用CC授權許可<br/>enum: by (姓名標示)
 |videoMaterialLicense|string||影像資料 創用CC授權許可<br/>enum: cc0 (無著作權 (CC0)), by (姓名標示), by-nc (姓名標示-非商業性)
-|dataFields|Array&lt;DataFieldModel&gt;||資料欄位 id
+|dataFields|Array&lt;string&gt;||資料欄位 id
 |dailyTestTime|string||每日測試照片拍攝時間。<br/>null 或空字串代表關閉此功能。<br/>此欄位僅儲存字串，測試時尋找 csv 中時間欄位為此字串結尾且物種為測試。
 #### example
 ```json
