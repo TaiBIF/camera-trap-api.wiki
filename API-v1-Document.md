@@ -34,6 +34,7 @@ http://52.192.70.91/api/v1
 + [GET /projects/:projectId](#get-projectsprojectid)
 + [PUT /projects/:projectId](#put-projectsprojectid)
 + [GET /projects/:projectId/species](#get-projectsprojectidspecies)
++ [PUT /projects/:projectId/species](#put-projectsprojectidspecies)
 + [POST /projects/:projectId/species](#post-projectsprojectidspecies)
 + [PUT /projects/:projectId/species/:speciesId](#put-projectsprojectidspeciesspeciesid)
 + [DELETE /projects/:projectId/species/:speciesId](#delete-projectsprojectidspeciesspeciesid)
@@ -676,7 +677,7 @@ The general-account gets the project who joined.
 | Field  | Type   | Required | Default | Note |
 | ------ | ------ | -------- | ------- | ---- |
 |index|Number| |0
-|size|Number| |100
+|size|Number| |9007199254740991
 |sort|string| |index|enum: index
 
 ### response
@@ -730,6 +731,106 @@ The general-account gets the project who joined.
         "zh-TW": "test"
       },
       "index": 3
+    }
+  ]
+}
+```
+
+## PUT /projects/:projectId/species
+批次新增、更新、刪除物種。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|id|string||物種 id
+|title|Object|required|物種名稱
+#### example
+```json
+[
+  {
+    "id": "5c9af1d2403d37067adadbc6",
+    "title": {
+      "zh-TW": "空拍"
+    }
+  },
+  {
+    "id": "5c9af1d2403d37067adadbc7",
+    "title": {
+      "zh-TW": "測試"
+    }
+  },
+  {
+    "id": "5c9af1d2403d37067adadbc8",
+    "title": {
+      "zh-TW": "人"
+    }
+  },
+  {
+    "id": "5c9af8e56c59080852644718",
+    "title": {
+      "zh-TW": "Update this one."
+    }
+  },
+  {
+    "title": {
+      "zh-TW": "Create this one."
+    }
+  }
+]
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|title|Object|物種名稱
+|index|Number|排序 (由小到大)
+#### example
+```json
+{
+  "index": 0,
+  "size": 9007199254740991,
+  "total": 5,
+  "items": [
+    {
+      "id": "5c9af1d2403d37067adadbc6",
+      "title": {
+        "zh-TW": "空拍"
+      },
+      "index": 0,
+      "code": "empty-shot"
+    },
+    {
+      "id": "5c9af1d2403d37067adadbc7",
+      "title": {
+        "zh-TW": "測試"
+      },
+      "index": 1,
+      "code": "test"
+    },
+    {
+      "id": "5c9af1d2403d37067adadbc8",
+      "title": {
+        "zh-TW": "人"
+      },
+      "index": 2,
+      "code": "people"
+    },
+    {
+      "id": "5c9af8e56c59080852644718",
+      "title": {
+        "zh-TW": "Update this one."
+      },
+      "index": 3
+    },
+    {
+      "id": "5ca74924b92468b3ef96fcfd",
+      "title": {
+        "zh-TW": "Create this one."
+      },
+      "index": 4
     }
   ]
 }
