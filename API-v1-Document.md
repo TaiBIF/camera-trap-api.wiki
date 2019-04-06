@@ -38,6 +38,7 @@ http://52.192.70.91/api/v1
 + [POST /projects/:projectId/species](#post-projectsprojectidspecies)
 + [PUT /projects/:projectId/species/:speciesId](#put-projectsprojectidspeciesspeciesid)
 + [POST /projects/:projectId/members](#post-projectsprojectidmembers)
++ [PUT /projects/:projectId/members/:userId](#put-projectsprojectidmembersuserid)
 + [DELETE /projects/:projectId/members/:userId](#delete-projectsprojectidmembersuserid)
 + [GET /projects/:projectId/study-areas](#get-projectsprojectidstudy-areas)
 + [POST /projects/:projectId/study-areas](#post-projectsprojectidstudy-areas)
@@ -885,7 +886,8 @@ The general-account gets the project who joined and who is a project manager.
 ```
 
 ## POST /projects/:projectId/members
-新增計畫成員。
+新增計畫成員。  
+一個計畫只能有一個計畫管理員。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
@@ -922,8 +924,55 @@ The general-account gets the project who joined and who is a project manager.
 ]
 ```
 
+## PUT /projects/:projectId/members/:userId
+新增計畫成員。  
+不可變更計畫管理員權限或新增第二個計畫管理員。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined and who is a project manager.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|role|string|required|成員權限<br/>enum: manager (計畫管理員), researcher (計畫研究員), executor (計畫執行者)
+#### example
+```json
+{
+  "role": "researcher"
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|user|Object|UserModel
+|role|string|成員權限<br/>enum: manager (計畫管理員), researcher (計畫研究員), executor (計畫執行者)
+#### example
+```json
+[
+  {
+    "user": {
+      "id": "5c949bbbe5d5377f98c81ab0",
+      "name": "測試",
+      "email": "name@example.com",
+      "permission": "general-account"
+    },
+    "role": "manager"
+  },
+  {
+    "user": {
+      "id": "5c949bbbe5d5377f98c81ab1",
+      "name": "測試2",
+      "email": "name2@example.com",
+      "permission": "general-account"
+    },
+    "role": "researcher"
+  }
+]
+```
+
 ## DELETE /projects/:projectId/members/:userId
-刪除計畫成員。
+刪除計畫成員。  
+不可刪除計畫管理員。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
