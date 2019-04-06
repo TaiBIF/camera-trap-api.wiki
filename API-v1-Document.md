@@ -37,7 +37,6 @@ http://52.192.70.91/api/v1
 + [PUT /projects/:projectId/species](#put-projectsprojectidspecies)
 + [POST /projects/:projectId/species](#post-projectsprojectidspecies)
 + [PUT /projects/:projectId/species/:speciesId](#put-projectsprojectidspeciesspeciesid)
-+ [DELETE /projects/:projectId/species/:speciesId](#delete-projectsprojectidspeciesspeciesid)
 + [POST /projects/:projectId/members](#post-projectsprojectidmembers)
 + [DELETE /projects/:projectId/members/:userId](#delete-projectsprojectidmembersuserid)
 + [GET /projects/:projectId/study-areas](#get-projectsprojectidstudy-areas)
@@ -737,7 +736,7 @@ The general-account gets the project who joined.
 ```
 
 ## PUT /projects/:projectId/species
-批次新增、更新、刪除物種。
+批次新增、更新物種。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
@@ -751,28 +750,13 @@ The general-account gets the project who joined and who is a project manager.
 ```json
 [
   {
-    "id": "5c9af1d2403d37067adadbc6",
-    "title": {
-      "zh-TW": "空拍"
-    }
+    "id": "5c9af1d2403d37067adadbc6"
   },
   {
-    "id": "5c9af1d2403d37067adadbc7",
-    "title": {
-      "zh-TW": "測試"
-    }
+    "id": "5c9af1d2403d37067adadbc7"
   },
   {
-    "id": "5c9af1d2403d37067adadbc8",
-    "title": {
-      "zh-TW": "人"
-    }
-  },
-  {
-    "id": "5c9af8e56c59080852644718",
-    "title": {
-      "zh-TW": "Update this one."
-    }
+    "id": "5c9af1d2403d37067adadbc8"
   },
   {
     "title": {
@@ -792,7 +776,7 @@ The general-account gets the project who joined and who is a project manager.
 {
   "index": 0,
   "size": 9007199254740991,
-  "total": 5,
+  "total": 4,
   "items": [
     {
       "id": "5c9af1d2403d37067adadbc6",
@@ -819,18 +803,11 @@ The general-account gets the project who joined and who is a project manager.
       "code": "people"
     },
     {
-      "id": "5c9af8e56c59080852644718",
-      "title": {
-        "zh-TW": "Update this one."
-      },
-      "index": 3
-    },
-    {
       "id": "5ca74924b92468b3ef96fcfd",
       "title": {
         "zh-TW": "Create this one."
       },
-      "index": 4
+      "index": 3
     }
   ]
 }
@@ -887,9 +864,6 @@ The general-account gets the project who joined and who is a project manager.
 #### example
 ```json
 {
-  "title": {
-    "zh-TW": "山羌"
-  },
   "index": 2
 }
 ```
@@ -909,15 +883,6 @@ The general-account gets the project who joined and who is a project manager.
   "index": 2
 }
 ```
-
-## DELETE /projects/:projectId/species/:speciesId
-刪除計畫的物種。
-### auth
-The user's permission should be 'administrator' or 'general-account'.  
-The administrator gets all projects.  
-The general-account gets the project who joined and who is a project manager.
-### response
-Status Code: **204**
 
 ## POST /projects/:projectId/members
 新增計畫成員。
