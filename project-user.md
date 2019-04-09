@@ -10,7 +10,7 @@ OrcID 不提供 email 資訊，沒辦法用 email 加人，先做使用 OrcID �
 ```json
 { "role": $role }
 ```
-:userId 格式為 OrcId_xxxx-xxxx-xxxx-xxxx
+:userId 格式為 OrcID_xxxx-xxxx-xxxx-xxxx
 
 ## 移除 user 出專案
 ### POST /project/:projectId/user/remove/:userId
