@@ -47,4 +47,7 @@
 
 通知 WF 11
   - [通知](https://github.com/TaiBIF/camera-trap-api/wiki/notification) WF 11.1, WF 11.2
+	
+V1
+  - [V1](https://github.com/TaiBIF/camera-trap-api/wiki/API-v1-Document)
 
