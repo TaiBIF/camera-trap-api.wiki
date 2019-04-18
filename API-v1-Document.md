@@ -887,7 +887,6 @@ The general-account gets the project who joined and who is a project manager.
 
 ## POST /projects/:projectId/members
 新增計畫成員。  
-一個計畫只能有一個計畫管理員。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
@@ -926,7 +925,6 @@ The general-account gets the project who joined and who is a project manager.
 
 ## PUT /projects/:projectId/members/:userId
 新增計畫成員。  
-不可變更計畫管理員權限或新增第二個計畫管理員。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
@@ -972,7 +970,6 @@ The general-account gets the project who joined and who is a project manager.
 
 ## DELETE /projects/:projectId/members/:userId
 刪除計畫成員。  
-不可刪除計畫管理員。
 ### auth
 The user's permission should be 'administrator' or 'general-account'.  
 The administrator gets all projects.  
