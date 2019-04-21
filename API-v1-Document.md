@@ -1074,6 +1074,7 @@ The general-account gets the project who joined.
 | ------ | ------ | ---- |
 |id|string|
 |name|string|相機位置名稱
+|studyArea|string|樣區 id
 |settingTime|Date|架設日期
 |latitude|Number|緯度 (WGS84)
 |longitude|Number|經度 (WGS84)
@@ -1090,6 +1091,7 @@ The general-account gets the project who joined.
     {
       "id": "5c9f28070d9cee99f8a11a12",
       "name": "PT02A",
+      "studyArea": "5c9d95acea5c9b4036d97c88",
       "settingTime": "2019-01-01T00:00:00.000Z",
       "latitude": 58.28,
       "longitude": 121.462417,
@@ -1127,6 +1129,7 @@ The general-account gets the project who joined.
 | ------ | ------ | ---- |
 |id|string|
 |name|string|相機位置名稱
+|studyArea|string|樣區 id
 |settingTime|Date|架設日期
 |latitude|Number|緯度 (WGS84)
 |longitude|Number|經度 (WGS84)
@@ -1143,12 +1146,14 @@ The general-account gets the project who joined.
     {
       "id": "5c9f268cd8605e99862339ff",
       "name": "pT03B",
+      "studyArea": "5c9d95acea5c9b4036d97c88",
       "latitude": 25.014051,
       "longitude": 121.462417
     },
     {
       "id": "5c9f28070d9cee99f8a11a12",
       "name": "PT02A",
+      "studyArea": "5c9d95acea5c9b4036d97c88",
       "settingTime": "2019-01-01T00:00:00.000Z",
       "latitude": 58.28,
       "longitude": 121.462417,
@@ -1193,6 +1198,7 @@ The general-account gets the project who joined and who is a project manager.
 | ------ | ------ | ---- |
 |id|string|
 |name|string|相機位置名稱
+|studyArea|Object|StudyAreaModel
 |settingTime|Date|架設日期
 |latitude|Number|緯度 (WGS84)
 |longitude|Number|經度 (WGS84)
@@ -1204,6 +1210,12 @@ The general-account gets the project who joined and who is a project manager.
 {
   "id": "5c9f28070d9cee99f8a11a12",
   "name": "PT02A",
+  "studyArea": {
+    "id": "5c9d95acea5c9b4036d97c88",
+    "title": {
+      "zh-TW": "titleX"
+    }
+  },
   "settingTime": "2019-01-01T00:00:00.000Z",
   "latitude": 58.28,
   "longitude": 121.462417,
@@ -1245,6 +1257,7 @@ The general-account gets the project who joined and who is a project manager.
 | ------ | ------ | ---- |
 |id|string|
 |name|string|相機位置名稱
+|studyArea|Object|StudyAreaModel
 |settingTime|Date|架設日期
 |latitude|Number|緯度 (WGS84)
 |longitude|Number|經度 (WGS84)
@@ -1255,6 +1268,12 @@ The general-account gets the project who joined and who is a project manager.
 ```json
 {
   "id": "5c9f28070d9cee99f8a11a12",
+  "studyArea":{
+    "id": "5c9d95acea5c9b4036d97c88",
+    "title":{
+      "zh-TW": "titleX"
+    }
+  },
   "name": "PT02A",
   "settingTime": "2019-01-01T00:00:00.000Z",
   "latitude": 58.28,
