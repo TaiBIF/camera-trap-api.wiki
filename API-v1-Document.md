@@ -47,9 +47,8 @@ http://52.192.70.91/api/v1
 + [POST /projects/:projectId/study-areas/:studyAreaId/camera-locations](#post-projectsprojectidstudy-areasstudyareaidcamera-locations)
 + [PUT /projects/:projectId/camera-locations/:cameraLocationId](#put-projectsprojectidcamera-locationscameralocationid)
 + [DELETE /projects/:projectId/camera-locations/:cameraLocationId](#delete-projectsprojectidcamera-locationscameralocationid)
-+ [GET /projects/:projectId/annotations](#get-projectsprojectidannotations)
-+ [PUT /projects/:projectId/annotations/:annotationId](#put-projectsprojectidannotationsannotationid)
 + [GET /annotations](#get-annotations)
++ [PUT /annotations/:annotationId](#put-annotationsannotationid)
 + [GET /data-fields](#get-data-fields)
 + [POST /data-fields](#post-data-fields)
 + [GET /data-fields/:dataFieldId](#get-data-fieldsdatafieldid)
@@ -1292,14 +1291,188 @@ The general-account gets the project who joined and who is a project manager.
 ### response
 Status Code: **204**
 
-## GET /projects/:projectId/annotations
-取得計畫的標註資料。
-
-## PUT /projects/:projectId/annotations/:annotationId
-更新標註資料。
-
 ## GET /annotations
-跨計畫搜尋標註。
+搜尋標註。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined.
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|studyArea|string| | |使用樣區 id 搜尋標註，回傳結果包含子樣區資料。
+|cameraLocations|Array<string>| | |使用相機位置 id 搜尋標註。<br/>多個相機位置：?cameraLocations=5c9f28070d9cee99f8a11a12&cameraLocations=5c9f28070d9cee99f8a11a13
+|startTime|Date| | |開始時間 ex: "2017-11-09T03:48:46.000Z"
+|endTime|Date| | |結束時間 ex: "2017-11-09T03:48:46.000Z"
+|index|Number| |0
+|size|Number| |100
+|sort|string| |name|enum: name
+
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|studyArea|string|樣區 id
+|cameraLocation|string|相機位置 id
+|failures|Array<string>|enum: new-species (物種不在預設中)
+|filename|string|檔名
+|file|Object|FileModel
+|time|Date|時間
+|species|Object|SpeciesModel
+|fields|Array<Object>|因為一次最多取得 1,500 筆資料，為壓縮資料量請先取得計畫的 dataField 並自行比對。<br/>{dataField: string, value: string|Date}
+#### example
+```json
+{
+  "index": 0,
+  "size": 100,
+  "total": 2,
+  "items": [
+    {
+      "id": "5cbabb2c84bf6a8dc5ccf960",
+      "studyArea": "5c9d95acea5c9b4036d97c88",
+      "cameraLocation": "5c9f28070d9cee99f8a11a12",
+      "failures": [
+      ],
+      "filename": "IMG_7191.JPG",
+      "time": "2010-07-25T04:27:48.000Z",
+      "species": {
+        "id": "5c9af1d2403d37067adadbc7",
+        "title": {
+          "zh-TW": "測試"
+        },
+        "index": 1,
+        "code": "test"
+      },
+      "fields": [
+        {
+          "dataField": "5c9af16a4ee1b606477f9231",
+          "value": "5c9af16a4ee1b606477f9234"
+        }
+      ]
+    },
+    {
+      "id": "5cbabad384bf6a8dc5ccf94b",
+      "studyArea": "5c9d95acea5c9b4036d97c88",
+      "cameraLocation": "5c9f28070d9cee99f8a11a12",
+      "failures": [
+      ],
+      "filename": "IMG_7191.JPG",
+      "file": {
+        "id": "5cbabb0284bf6a8dc5ccf953",
+        "type": "annotation-image",
+        "originalFilename": "IMG_7191.JPG",
+        "filename": "5cbabb0284bf6a8dc5ccf953.jpg",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/annotation-images/5cbabb0284bf6a8dc5ccf953.jpg",
+        "size": 3934239
+      },
+      "time": "2017-11-09T03:48:46.000Z",
+      "fields": [
+      ]
+    }
+  ]
+}
+```
+
+## PUT /annotations/:annotationId
+更新標註。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+The administrator gets all projects.  
+The general-account gets the project who joined.
+### payload
+| Field  | Type   | Required | Note |
+| ------ | ------ | -------- | ---- |
+|species|string|物種 id
+|fields|Array<Object>|{dataField: string, value: string|Date}
+#### example
+```json
+{
+  "species": "5c9af1d2403d37067adadbc7",
+  "fields": [
+    {
+      "dataField": "5c9af16a4ee1b606477f9231",
+      "value": "5c9af16a4ee1b606477f9234"
+    }
+  ]
+}
+```
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|studyArea|string|樣區 id
+|cameraLocation|string|相機位置 id
+|failures|Array<string>|enum: new-species (物種不在預設中)
+|filename|string|檔名
+|file|Object|FileModel
+|time|Date|時間
+|species|Object|SpeciesModel
+|fields|Array<Object>|{dataField: string, value: string|Date}
+#### example
+```json
+{
+  "id": "5cbabb2c84bf6a8dc5ccf960",
+  "studyArea": "5c9d95acea5c9b4036d97c88",
+  "cameraLocation": "5c9f28070d9cee99f8a11a12",
+  "failures": [
+  ],
+  "filename": "IMG_7191.JPG",
+  "file": {
+    "id": "5cbabb0284bf6a8dc5ccf953",
+    "type": "annotation-image",
+    "originalFilename": "IMG_7191.JPG",
+    "filename": "5cbabb0284bf6a8dc5ccf953.jpg",
+    "url": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/annotation-images/5cbabb0284bf6a8dc5ccf953.jpg",
+    "size": 3934239
+  },
+  "time": "2010-07-25T04:27:48.000Z",
+  "species": {
+    "id": "5c9af1d2403d37067adadbc7",
+    "title": {
+      "zh-TW": "測試"
+    },
+    "index": 1,
+    "code": "test"
+  },
+  "fields": [
+    {
+      "dataField": {
+        "id": "5c9af16a4ee1b606477f9231",
+        "state": "approved",
+        "title": {
+          "zh-TW": "年齡"
+        },
+        "widgetType": "select",
+        "description": {
+          "zh-TW": "成體、亞成體、幼體"
+        },
+        "options": [
+          {
+            "id": "5c9af16a4ee1b606477f9234",
+            "zh-TW": "成體"
+          },
+          {
+            "id": "5c9af16a4ee1b606477f9233",
+            "zh-TW": "亞成體"
+          },
+          {
+            "id": "5c9af16a4ee1b606477f9232",
+            "zh-TW": "幼體"
+          }
+        ]
+      },
+      "value": "5c9af16a4ee1b606477f9234"
+    }
+  ]
+}
+```
 
 ## GET /data-fields
 取得可用的欄位列表。
