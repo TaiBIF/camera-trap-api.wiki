@@ -137,6 +137,109 @@ The user's permission should be 'administrator' or 'general-account'.
 
 ## GET /me/upload-sessions
 取得上傳紀錄。
+### auth
+The user's permission should be 'administrator' or 'general-account'.  
+### query
+| Field  | Type   | Required | Default | Note |
+| ------ | ------ | -------- | ------- | ---- |
+|index|Number| |0
+|size|Number| |100
+|sort|string| |createTime|enum: createTime
+
+### response
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|index|Number|The page index.
+|size|Number|The page size.
+|total|Number|Total of all documents.
+|items|Array|Documents.
+
+| Field  | Type   | Note |
+| ------ | ------ | ---- |
+|id|string|
+|state|string|enum: processing, wait-for-review, success, failure
+|project|Object|ProjectModel
+|cameraLocation|Object|CameraLocationModel<br/>studyArea 如果是子樣區的話會包含 
+|file|Object|FileModel
+|createTime|Date|
+#### example
+```json
+{
+  "index": 0,
+  "size": 100,
+  "total": 1,
+  "items": [
+    {
+      "id": "5ca996477242134e2593331d",
+      "state": "success",
+      "project": {
+        "id": "5c9af1d2403d37067adadbc5",
+        "title": "計畫名稱",
+        "shortTitle": "計畫簡稱",
+        "funder": "委辦單位",
+        "code": "計畫編號",
+        "principalInvestigator": "計畫主持人",
+        "startTime": "2019-01-01T00:00:00.000Z",
+        "endTime": "2029-01-01T00:00:00.000Z",
+        "areas": [
+          "5c9af16a4ee1b606477f9236"
+        ],
+        "coverImageFile": "5c9b1dfafc43be12b823b7b2",
+        "members": [
+          {
+            "user": "5c949bbbe5d5377f98c81ab0",
+            "role": "manager"
+          },
+          {
+            "user": "5ca570886ee6391d81fd773e",
+            "role": "researcher"
+          }
+        ],
+        "dataFields": [
+          "5c9af16a4ee1b606477f9229",
+          "5c9af16a4ee1b606477f922a",
+          "5c9af16a4ee1b606477f922b",
+          "5c9af16a4ee1b606477f922c",
+          "5c9af16a4ee1b606477f922d",
+          "5c9af16a4ee1b606477f9231"
+        ],
+        "dailyTestTime": "13:00:00"
+      },
+      "cameraLocation": {
+        "id": "5c9f28070d9cee99f8a11a12",
+        "studyArea": {
+          "id": "5c9d95acea5c9b4036d97c88",
+          "title": {
+            "zh-TW": "titleX"
+          },
+          "parent": {
+            "id": "5c9d9428e7462d3d989cb69b",
+            "title": {
+              "zh-TW": "title"
+            }
+          }
+        },
+        "name": "PT02A",
+        "settingTime": "2019-01-01T00:00:00.000Z",
+        "latitude": 58.28,
+        "longitude": 121.462417,
+        "altitude": 100,
+        "vegetation": "植被",
+        "landCover": "土地覆蓋類型"
+      },
+      "file": {
+        "id": "5ca996477242134e2593331c",
+        "type": "annotation-image",
+        "originalFilename": "IMG_1073.JPG",
+        "filename": "5ca996477242134e2593331c.jpg",
+        "url": "https://s3-ap-northeast-1.amazonaws.com/camera-trap-api-dev/annotation-images/5ca996477242134e2593331c.jpg",
+        "size": 1609437
+      },
+      "createTime": "2019-04-07T06:18:47.234Z"
+    }
+  ]
+}
+```
 
 ## POST /logout
 Logout.
