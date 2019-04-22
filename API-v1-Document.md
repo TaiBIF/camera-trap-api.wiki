@@ -1811,6 +1811,7 @@ The user's permission should be 'administrator' or 'general-account'.
 | Field  | Type   | Required | Default | Note |
 | ------ | ------ | -------- | ------- | ---- |
 |type|string|required| |enum: project-cover-image, annotation-image (上傳單一圖片), annotation-csv (上傳單一csv), annotation-zip (上傳包含多張圖片及 csv 的壓縮檔)<br/>目前 zip 檔不支援 csv。
+|cameraLocation|string| | |上傳 annotation 相關檔案時必須包含相機位置。
 ### payload
 **Content-Type: multipart/form-data**  
 The input name is "file" of the form.
