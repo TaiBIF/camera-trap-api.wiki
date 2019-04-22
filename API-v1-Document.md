@@ -1414,7 +1414,7 @@ The general-account gets the project who joined.
 |file|Object|FileModel
 |time|Date|時間
 |species|Object|SpeciesModel
-|fields|Array<Object>|{dataField: string, value: string|Date}
+|fields|Array<Object>|{dataField: string, value: string}
 #### example
 ```json
 {
