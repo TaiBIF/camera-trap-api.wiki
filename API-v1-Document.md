@@ -144,7 +144,7 @@ The user's permission should be 'administrator' or 'general-account'.
 | ------ | ------ | -------- | ------- | ---- |
 |index|Number| |0
 |size|Number| |100
-|sort|string| |createTime|enum: createTime
+|sort|string| |-createTime|enum: createTime
 
 ### response
 | Field  | Type   | Note |
