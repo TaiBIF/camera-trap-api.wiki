@@ -1326,7 +1326,7 @@ The general-account gets the project who joined.
 |file|Object|FileModel
 |time|Date|時間
 |species|Object|SpeciesModel
-|fields|Array<Object>|因為一次最多取得 1,500 筆資料，為壓縮資料量請先取得計畫的 dataField 並自行比對。<br/>{dataField: string, value: string|Date}
+|fields|Array<Object>|因為一次最多取得 1,500 筆資料，為壓縮資料量請先取得計畫的 dataField 並自行比對。<br/>{dataField: string, value: string}
 #### example
 ```json
 {
@@ -1390,7 +1390,7 @@ The general-account gets the project who joined.
 | Field  | Type   | Required | Note |
 | ------ | ------ | -------- | ---- |
 |species|string|物種 id
-|fields|Array<Object>|{dataField: string, value: string|Date}
+|fields|Array<Object>|{dataField: string, value: string}
 #### example
 ```json
 {
