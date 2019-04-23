@@ -1,3 +1,5 @@
+# Now move to https://cameratraptw.docs.apiary.io/
+
 # Base URI
 ```
 http://52.192.70.91/api/v1
