@@ -1,1 +1,1 @@
-We are moving towards to [V1 API](https://github.com/TaiBIF/camera-trap-api/wiki/API-v1-Document)!
+We are moving towards to [V1 API](https://cameratraptw.docs.apiary.io/)!
