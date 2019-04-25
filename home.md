@@ -6,7 +6,7 @@ We are moving towards to [V1 API](https://cameratraptw.docs.apiary.io/)!
 
  * API 測試 工具（chrome extension）[Restlet Client](https://chrome.google.com/webstore/detail/restlet-client-rest-api-t/aejoelaoggembcahagimdiliamlcdmfm)
 
-send POST process:
+send POST:
 
     Body => Text, fill wish JSON (must double quote)
 
