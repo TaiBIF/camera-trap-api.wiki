@@ -10,3 +10,6 @@
 # Error Code
 -
 -
+
+API - 錯誤訊息
+通知 case
