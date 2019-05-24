@@ -92,3 +92,17 @@
 |handlers/upload-session-handler.js:19:|400|errorMessage||
 |handlers/upload-session-handler.js:82:|400|||
 |handlers/upload-session-handler.js:143:|400|||
+
+# 上傳紀錄錯誤代碼
+
+|**function**|**Status Code**|**Message**|**Frontend**|
+|---|---|---|---|
+|media-worker| |Missing required fields at row 1.| |
+|media-worker| |TypeError: Cannot read property 'getTime' of undefined| |
+|media-worker||MongoError: E11000 duplicate key error collection: cameraTrap.Species index: TitleZhTW dup key: { : "頭烏線" }||
+|media-worker||Error: spawn /camera-trap-api/node_modules/dist-exiftool/node_modules/exiftool.pl/vendor/exiftool ENOENT||
+|update-project-annotation-time||untitled;undefined||
+|media-worker||Error: Invalid Closing Quote: got "2" at line 363 instead of delimiter, row delimiter, trimable character (if activated) or comment||
+
+
+
