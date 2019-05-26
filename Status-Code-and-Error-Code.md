@@ -78,9 +78,14 @@
 |handlers/file-handler.js:71:|400|The field lastModified is required.|FV & WR 檔案的最後更新時間資訊為必要|
 |handlers/file-handler.js:78:|400|'The cameraLocation is required.|FV 相機位置為必填|
 |handlers/file-handler.js:100:|400|'Missing the file.|檔案找不到|
-|handlers/file-handler.js:97:|400|'Just allow jpg and png files.|FV 只接受 JPG 及 PNG 檔案|
 |handlers/file-handler.js:102:|400|'Just allow zip files.|FV 只接受 ZIP 檔案|
 |handlers/file-handler.js:107:|400|'Just allow csv files.|FV 只接受 CSV 檔案|
+|handlers/file-handler.js:111:|400|'Just allow jpg, png files.|FV & WR 只接受 JPG 或 PNG 的影像檔案|
+|handlers/file-handler.js:114:|400|'Just allow jpg, png files.|FV & WR 只接受 JPG 或 PNG 的影像檔案|
+|handlers/file-handler.js:117:|400|'Just allow avi, m4v, mov, mp4 files.|FV & WR 只接受 AVI, M4V, MOV 或 MP4 的影片檔案|
+|handlers/file-handler.js:120:|400|'Just allow zip files.|FV & RW 只接受 ZIP 的壓縮檔案|
+|handlers/file-handler.js:123:|400|'Just allow csv files.|FV & RW 只接受 CSV 的文字檔案|
+|handlers/file-handler.js:126:|400|'Just allow csv, tsv, tab, txt, xls, xlsx, jpg, png, mp4, avi, mov, mpg, mpeg files.|FV & RW 只接受 CSV, TSV, TAB, TXT, XLS, XLSX, JPG, PNG, MP4, AVI, MOV, MPG 或 MPEG 的檔案|
 |handlers/file-handler.js:128:|400|||
 |handlers/file-handler.js:167:|400|||
 |handlers/file-handler.js:235:|400|||
