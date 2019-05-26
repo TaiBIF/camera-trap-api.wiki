@@ -75,21 +75,22 @@
 |handlers/annotation-handler.js:605:|400|||
 |handlers/annotation-handler.js:610:|400|`${field.dataField} is duplicate.`|欄位重覆|
 |handlers/file-handler.js:57:|400|errorMessage||
-|handlers/file-handler.js:71:|400|The field lastModified is required.|FV & WR 檔案的最後更新時間資訊為必要|
-|handlers/file-handler.js:78:|400|'The cameraLocation is required.|FV 相機位置為必填|
-|handlers/file-handler.js:100:|400|'Missing the file.|檔案找不到|
-|handlers/file-handler.js:102:|400|'Just allow zip files.|FV 只接受 ZIP 檔案|
-|handlers/file-handler.js:107:|400|'Just allow csv files.|FV 只接受 CSV 檔案|
-|handlers/file-handler.js:111:|400|'Just allow jpg, png files.|FV & WR 只接受 JPG 或 PNG 的影像檔案|
-|handlers/file-handler.js:114:|400|'Just allow jpg, png files.|FV & WR 只接受 JPG 或 PNG 的影像檔案|
-|handlers/file-handler.js:117:|400|'Just allow avi, m4v, mov, mp4 files.|FV & WR 只接受 AVI, M4V, MOV 或 MP4 的影片檔案|
-|handlers/file-handler.js:120:|400|'Just allow zip files.|FV & RW 只接受 ZIP 的壓縮檔案|
-|handlers/file-handler.js:123:|400|'Just allow csv files.|FV & RW 只接受 CSV 的文字檔案|
-|handlers/file-handler.js:126:|400|'Just allow csv, tsv, tab, txt, xls, xlsx, jpg, png, mp4, avi, mov, mpg, mpeg files.|FV & RW 只接受 CSV, TSV, TAB, TXT, XLS, XLSX, JPG, PNG, MP4, AVI, MOV, MPG 或 MPEG 的檔案|
-|handlers/file-handler.js:128:|400|||
-|handlers/file-handler.js:167:|400|||
+|handlers/file-handler.js:71:|400|`The field lastModified is required.`|FV & WR 檔案的最後更新時間資訊為必要|
+|handlers/file-handler.js:78:|400|`The cameraLocation is required.`|FV 相機位置為必填|
+|handlers/file-handler.js:100:|400|`Missing the file.`|檔案找不到|
+|handlers/file-handler.js:102:|400|`Just allow zip files.`|FV 只接受 ZIP 檔案|
+|handlers/file-handler.js:107:|400|`Just allow csv files.`|FV 只接受 CSV 檔案|
+|handlers/file-handler.js:111:|400|`Just allow jpg, png files.`|FV & WR 只接受 JPG 或 PNG 的影像檔案|
+|handlers/file-handler.js:114:|400|`Just allow jpg, png files.`|FV & WR 只接受 JPG 或 PNG 的影像檔案|
+|handlers/file-handler.js:117:|400|`Just allow avi, m4v, mov, mp4 files.`|FV & WR 只接受 AVI, M4V, MOV 或 MP4 的影片檔案|
+|handlers/file-handler.js:120:|400|`Just allow zip files.`|FV & RW 只接受 ZIP 的壓縮檔案|
+|handlers/file-handler.js:123:|400|`Just allow csv files.`|FV & RW 只接受 CSV 的文字檔案|
+|handlers/file-handler.js:126:|400|`Just allow csv, tsv, tab, txt, xls, xlsx, jpg, png, mp4, avi, mov, mpg, mpeg files.`|FV & RW 只接受 CSV, TSV, TAB, TXT, XLS, XLSX, JPG, PNG, MP4, AVI, MOV, MPG 或 MPEG 的檔案|
+|handlers/file-handler.js:170:|400|`The camera location ${form.cameraLocation} is not found.`|WR 相機位置 ${form.cameraLocation} 找不到|
+|handlers/file-handler.js:177:|404|`Study area is not found.`|WR 樣區找不到|
+|handlers/file-handler.js:180:|403|errorMessage||
 |handlers/file-handler.js:235:|400|||
-|handlers/file-handler.js:240:|400|Can't get the time information in the exif.|FV & WR 影像檔案的 EXIF 資訊為必要<br >FYI. [exif-js / exif-js](https://github.com/exif-js/exif-js): JavaScript library for reading EXIF image metadat|
+|handlers/file-handler.js:240:|400|`Can't get the time information in the exif.`|FV & WR 影像檔案的 EXIF 資訊為必要<br >FYI. [exif-js / exif-js](https://github.com/exif-js/exif-js): JavaScript library for reading EXIF image metadat|
 |handlers/data-field-handler.js:21:|400|errorMessage||
 |handlers/data-field-handler.js:27:|400|||
 |handlers/data-field-handler.js:62:|400|errorMessage||
