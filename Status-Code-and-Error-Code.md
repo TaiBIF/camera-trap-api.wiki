@@ -11,7 +11,7 @@
 
 # API - 錯誤訊息及前端處理
 **FV** (form validated): 表示應由前端表單驗證才送出，故不應在前端收到此錯誤。\
-**WR** (waiting for reviewing): 表示顯示的訊息內容正在等待確認。
+**WR** (wait for reviewing): 表示顯示的訊息內容正在等待確認。
 
 |**File**|**Status Code**|**Message**|**Frontend**|
 |---|---|---|---|
