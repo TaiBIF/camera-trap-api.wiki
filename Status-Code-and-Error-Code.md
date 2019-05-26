@@ -10,7 +10,8 @@
 - 500 後端發生錯誤。
 
 # API - 錯誤訊息及前端處理
-**FV**: 表示 form validated. 表示應由前端表單驗證才送出，故不應在前端收到此錯誤。
+**FV** (form validated): 表示應由前端表單驗證才送出，故不應在前端收到此錯誤。\
+**WR** (waiting for reviewing): 表示顯示的訊息內容正在等待確認。
 
 |**File**|**Status Code**|**Message**|**Frontend**|
 |---|---|---|---|
@@ -74,14 +75,16 @@
 |handlers/annotation-handler.js:605:|400|||
 |handlers/annotation-handler.js:610:|400|`${field.dataField} is duplicate.`|欄位重覆|
 |handlers/file-handler.js:57:|400|errorMessage||
-|handlers/file-handler.js:64:|400|'The cameraLocation is required.|FV 相機位置為必填|
-|handlers/file-handler.js:85:|400|'Missing the file.|檔案找不到|
+|handlers/file-handler.js:71:|400|The field lastModified is required.|FV & WR 檔案的最後更新時間資訊為必要|
+|handlers/file-handler.js:78:|400|'The cameraLocation is required.|FV 相機位置為必填|
+|handlers/file-handler.js:100:|400|'Missing the file.|檔案找不到|
 |handlers/file-handler.js:97:|400|'Just allow jpg and png files.|FV 只接受 JPG 及 PNG 檔案|
 |handlers/file-handler.js:102:|400|'Just allow zip files.|FV 只接受 ZIP 檔案|
 |handlers/file-handler.js:107:|400|'Just allow csv files.|FV 只接受 CSV 檔案|
 |handlers/file-handler.js:128:|400|||
 |handlers/file-handler.js:167:|400|||
 |handlers/file-handler.js:235:|400|||
+|handlers/file-handler.js:240:|400|Can't get the time information in the exif.|FV & WR 影像檔案的 EXIF 資訊為必要<br >FYI. [exif-js / exif-js](https://github.com/exif-js/exif-js): JavaScript library for reading EXIF image metadat|
 |handlers/data-field-handler.js:21:|400|errorMessage||
 |handlers/data-field-handler.js:27:|400|||
 |handlers/data-field-handler.js:62:|400|errorMessage||
