@@ -96,7 +96,6 @@
 |handlers/file-handler.js:317:|400|`The type not allow.`||
 |handlers/file-handler.js:331:|400|`Missing file.`||
 |handlers/file-handler.js:351:|400|`Just allow ${allowExtensionNames.join(', ')} files.`||
-
 |handlers/data-field-handler.js:21:|400|errorMessage||
 |handlers/data-field-handler.js:27:|400|||
 |handlers/data-field-handler.js:62:|400|errorMessage||
