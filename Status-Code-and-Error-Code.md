@@ -74,7 +74,7 @@
 |handlers/annotation-handler.js:565:|400|||
 |handlers/annotation-handler.js:605:|400|||
 |handlers/annotation-handler.js:610:|400|`${field.dataField} is duplicate.`|欄位重覆|
-|handlers/file-handler.js:57:|400|errorMessage||
+|handlers/file-handler.js:66:|400|errorMessage||
 |handlers/file-handler.js:71:|400|`The field lastModified is required.`|FV & WR 檔案的最後更新時間資訊為必要|
 |handlers/file-handler.js:78:|400|`The cameraLocation is required.`|FV 相機位置為必填|
 |handlers/file-handler.js:100:|400|`Missing the file.`|檔案找不到|
@@ -95,7 +95,10 @@
 |handlers/file-handler.js:317:|400|`Missing lastModified.`||
 |handlers/file-handler.js:317:|400|`The type not allow.`||
 |handlers/file-handler.js:331:|400|`Missing file.`||
-|handlers/file-handler.js:351:|400|`Just allow ${allowExtensionNames.join(', ')} files.`||
+|handlers/file-handler.js:351:|400|`Just allow jpg, png files.`|FV & WR 只接受 JPG 或 PNG 的影像檔案|
+|handlers/file-handler.js:351:|400|`Just allow avi, m4v, mov, mp4 files.`|FV & WR 只接受 AVI, M4V, MOV 或 MP4 的影片檔案|
+|handlers/file-handler.js:368:|404|errorMessage||
+|handlers/file-handler.js:368:|403|errorMessage||
 |handlers/data-field-handler.js:21:|400|errorMessage||
 |handlers/data-field-handler.js:27:|400|||
 |handlers/data-field-handler.js:62:|400|errorMessage||
