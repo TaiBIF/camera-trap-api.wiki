@@ -91,6 +91,12 @@
 |handlers/file-handler.js:180:|403|errorMessage||
 |handlers/file-handler.js:235:|400|||
 |handlers/file-handler.js:240:|400|`Can't get the time information in the exif.`|FV & WR 影像檔案的 EXIF 資訊為必要<br >FYI. [exif-js / exif-js](https://github.com/exif-js/exif-js): JavaScript library for reading EXIF image metadat|
+|handlers/file-handler.js:307:|400|errorMessage||
+|handlers/file-handler.js:317:|400|`Missing lastModified.`||
+|handlers/file-handler.js:317:|400|`The type not allow.`||
+|handlers/file-handler.js:331:|400|`Missing file.`||
+|handlers/file-handler.js:351:|400|`Just allow ${allowExtensionNames.join(', ')} files.`||
+
 |handlers/data-field-handler.js:21:|400|errorMessage||
 |handlers/data-field-handler.js:27:|400|||
 |handlers/data-field-handler.js:62:|400|errorMessage||
