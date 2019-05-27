@@ -74,6 +74,7 @@
 |handlers/annotation-handler.js:565:|400|||
 |handlers/annotation-handler.js:605:|400|||
 |handlers/annotation-handler.js:610:|400|`${field.dataField} is duplicate.`|欄位重覆|
+|**handlers/file-handler.js**|
 |handlers/file-handler.js:66:|400|errorMessage||
 |handlers/file-handler.js:71:|400|`The field lastModified is required.`|FV & WR 檔案的最後更新時間資訊為必要|
 |handlers/file-handler.js:78:|400|`The cameraLocation is required.`|FV 相機位置為必填|
